@@ -29,6 +29,9 @@
       "@nphuonha/ui-kit/form": [
         "../../packages/ui-kit/src/components/ui/form/index.ts"
       ],
+      "@nphuonha/ui-kit/tiptap": [
+        "../../packages/ui-kit/src/components/ui/tiptap/index.ts"
+      ],
       "@nphuonha/ui-kit": [
         "../../packages/ui-kit/src/index.ts"
       ]

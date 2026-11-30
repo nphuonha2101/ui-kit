@@ -75,6 +75,8 @@ import {
   accentStyle,
 } from "../index";
 import { Form, FormField } from "../components/ui/form";
+// Optional engine component: imported from its subpath, not the main barrel.
+import { Tiptap } from "../components/ui/tiptap";
 
 function TestIcon({ size = 16, className }: { size?: number; className?: string }) {
   return (
@@ -511,6 +513,10 @@ export const ssrFixtures: SsrFixture[] = [
         defaultValue="09:30"
       />
     ),
+  },
+  {
+    name: "Tiptap",
+    render: () => <Tiptap content="<p>Hello</p>" ariaLabel="Notes" />,
   },
   {
     name: "Toaster",

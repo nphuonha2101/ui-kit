@@ -28,6 +28,26 @@ export interface ReleaseMigration {
  */
 export const releases: ReleaseMigration[] = [
   {
+    version: "0.15.5",
+    date: "2026-11-30",
+    breaking: false,
+    summary:
+      "Additive release: Tiptap adds an optional rich text editor with a tokenized toolbar, placeholder and light/dark theme support. Import from @nphuonha/ui-kit/tiptap; existing imports keep working.",
+    changes: [
+      {
+        id: "tiptap-editor-0-15-5",
+        kind: "additive",
+        surface: "Tiptap",
+        before:
+          "Rich text had to be composed from a separate editor engine and hand-written theme styles.",
+        after:
+          'import { Tiptap } from "@nphuonha/ui-kit/tiptap";\n\n<Tiptap content="<p>Hello</p>" onChange={(html) => save(html)} />',
+        find: "rich text editor",
+        fix: "Nothing required. Install the optional @tiptap/core, @tiptap/pm, @tiptap/react, @tiptap/starter-kit and @tiptap/extension-placeholder peers, then import from the /tiptap subpath. The main barrel stays Tiptap-free, and the editor inherits light/dark/accent tokens from [data-ui=\"kit\"].",
+      },
+    ],
+  },
+  {
     version: "0.15.4",
     date: "2026-11-25",
     breaking: false,

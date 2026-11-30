@@ -31,6 +31,7 @@ const sliderDemo = dynamic(() => import("./slider/demo").then((module) => module
 const switchDemo = dynamic(() => import("./switch/demo").then((module) => module.demo));
 const textareaDemo = dynamic(() => import("./textarea/demo").then((module) => module.demo));
 const timeFieldDemo = dynamic(() => import("./time-field/demo").then((module) => module.demo));
+const tiptapDemo = dynamic(() => import("./tiptap/demo").then((module) => module.demo));
 const alertDialogDemo = dynamic(() => import("./alert-dialog/demo").then((module) => module.demo));
 const dialogDemo = dynamic(() => import("./dialog/demo").then((module) => module.demo));
 const popoverDemo = dynamic(() => import("./popover/demo").then((module) => module.demo));
@@ -175,6 +176,9 @@ const timeFieldtimeFieldConstraintsExample = dynamic(() =>
 const timeFieldtimeFieldStatesExample = dynamic(() =>
   import("./time-field/demo").then((module) => module.examples["time-field-states"]),
 );
+const tiptaptiptapReadOnlyExample = dynamic(() =>
+  import("./tiptap/demo").then((module) => module.examples["tiptap-read-only"]),
+);
 const previewCardpreviewCardIssueExample = dynamic(() =>
   import("./preview-card/demo").then((module) => module.examples["preview-card-issue"]),
 );
@@ -280,6 +284,7 @@ export const demoMap: Record<string, React.ComponentType> = {
   "switch": switchDemo,
   "textarea": textareaDemo,
   "time-field": timeFieldDemo,
+  "tiptap": tiptapDemo,
   "alert-dialog": alertDialogDemo,
   "dialog": dialogDemo,
   "popover": popoverDemo,
@@ -350,6 +355,7 @@ export const exampleMap: Record<string, React.ComponentType> = {
   "time-field-twelve-hour": timeFieldtimeFieldTwelveHourExample,
   "time-field-constraints": timeFieldtimeFieldConstraintsExample,
   "time-field-states": timeFieldtimeFieldStatesExample,
+  "tiptap-read-only": tiptaptiptapReadOnlyExample,
   "preview-card-issue": previewCardpreviewCardIssueExample,
   "preview-card-top": previewCardpreviewCardTopExample,
   "desktop-nav-submenu": desktopNavdesktopNavSubmenuExample,

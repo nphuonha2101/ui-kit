@@ -28,6 +28,7 @@ import { snippets as sliderSnippets } from "./slider/snippets";
 import { snippets as switchSnippets } from "./switch/snippets";
 import { snippets as textareaSnippets } from "./textarea/snippets";
 import { snippets as timeFieldSnippets } from "./time-field/snippets";
+import { snippets as tiptapSnippets } from "./tiptap/snippets";
 import { snippets as alertDialogSnippets } from "./alert-dialog/snippets";
 import { snippets as dialogSnippets } from "./dialog/snippets";
 import { snippets as popoverSnippets } from "./popover/snippets";
@@ -87,6 +88,7 @@ const snippetsMap: Record<string, ComponentSnippets> = {
   "switch": switchSnippets,
   "textarea": textareaSnippets,
   "time-field": timeFieldSnippets,
+  "tiptap": tiptapSnippets,
   "alert-dialog": alertDialogSnippets,
   "dialog": dialogSnippets,
   "popover": popoverSnippets,

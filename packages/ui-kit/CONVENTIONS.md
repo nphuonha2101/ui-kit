@@ -50,6 +50,9 @@ Single-suite, not-shadcn component kit: **Base UI** where a matching primitive e
 - Base UI owns behavior and accessibility where a primitive is used. First-party controls (calendar, date/time, color, data grid) implement the equivalent focus, keyboard, ARIA and validation contract. `sonner` is the toast engine only and injects **unlayered** CSS at runtime.
 - Kit utilities that must beat sonner need the `!` important modifier, including `focus-visible` box-shadow/outline overrides.
 - Restyle sonner through `Toaster`'s `toastOptions.classNames`, not through global `[data-sonner-*]` selectors.
+- Third-party engines that render their own DOM (rich text, code editors) inherit tokens only under `[data-ui="kit"]`. Restyle with token classes scoped under that attribute (use `!` where engine CSS is unlayered), spread `kitScope` on any portal root, and never add global `.ProseMirror`/`.cm-*` selectors here.
+- Engines with an imperative theme API derive it from CSS vars and re-apply on `dark`/`accent` changes. When a reveal is running, swap the engine theme inside `startThemeTransition`'s update callback so the new snapshot captures the right theme.
+- Optional engines that pull heavy dependencies (`Tiptap`) live behind a **subpath export only** (`@nphuonha/ui-kit/tiptap`) with optional peer deps. They are intentionally not re-exported from the main barrel, so importing the kit never requires the engine.
 
 ## Docs & agent context
 - Component docs live in `apps/demo/src/content/components/<slug>/`: `meta.ts` (title, category, description, examples), `snippets.ts`, and `demo.tsx` (must export `demo` and `examples`). Props are generated from JSDoc on the exported `*Props` type in the kit source.

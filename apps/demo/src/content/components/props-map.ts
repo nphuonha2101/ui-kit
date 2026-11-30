@@ -2598,6 +2598,53 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Locale used for segment order, labels and digits."
     }
   ],
+  "tiptap": [
+    {
+      "name": "content",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Initial editor content as HTML. Later changes do not reset the editor."
+    },
+    {
+      "name": "onChange",
+      "type": "(html: string) => void",
+      "description": "Called with the editor HTML after each update."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Write something…\"",
+      "description": "Text shown while the editor is empty."
+    },
+    {
+      "name": "editable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Makes the editor read-only."
+    },
+    {
+      "name": "toolbar",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show the built-in formatting toolbar."
+    },
+    {
+      "name": "extensions",
+      "type": "Extensions",
+      "description": "Extra Tiptap extensions appended after StarterKit and Placeholder."
+    },
+    {
+      "name": "classNames",
+      "type": "TiptapClassNames",
+      "description": "Slot classes for the root, toolbar and editable region."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "\"Rich text editor\"",
+      "description": "Accessible label for the editable region."
+    }
+  ],
   "toaster": [
     {
       "name": "position",

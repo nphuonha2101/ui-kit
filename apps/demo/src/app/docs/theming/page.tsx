@@ -99,6 +99,41 @@ for (const [key, value] of Object.entries(vars)) {
   document.documentElement.style.setProperty(key, value);
 }`}
           />
+          <p className="text-sm leading-7 text-muted-foreground">
+            For a smooth flip, wrap every visual change (the class{" "}
+            <em>and</em> mode-dependent accent vars) in{" "}
+            <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-xs">startThemeTransition</code>.
+            It runs the update inside a view transition and reveals the new snapshot as a circle
+            expanding from the click position — the animation runs on the compositor instead of
+            restyling every element. Browsers without the View Transitions API and users who prefer
+            reduced motion get an instant flip.
+          </p>
+          <CodeBlock
+            filename="theme-flip.ts"
+            code={`import {
+  startThemeTransition,
+  themeOriginFromEvent,
+} from "@nphuonha/ui-kit";
+
+toggle.addEventListener("click", (event) => {
+  startThemeTransition(() => {
+    document.documentElement.classList.toggle("dark");
+    // Reapply mode-dependent accent vars here, in the same update.
+  }, { origin: themeOriginFromEvent(event) });
+});`}
+          />
+          <p className="text-sm leading-7 text-muted-foreground">
+            Disable the browser&apos;s default crossfade so the circular reveal can drive the
+            snapshot:
+          </p>
+          <CodeBlock
+            filename="globals.css"
+            code={`::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}`}
+          />
         </section>
 
         <section className="flex flex-col gap-3">

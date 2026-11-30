@@ -14,9 +14,33 @@ test("theme toggle flips the dark class and cleans the transition guard", async 
   await toggle.click();
   await expect(html).toHaveClass(/dark/);
   await expect(html).not.toHaveClass(/theme-switching/, { timeout: 2000 });
+  // Reduced motion is set globally in playwright.config, so the toggle must
+  // take the instant fallback path and never mark a reveal.
+  await expect(html).not.toHaveAttribute("data-theme-transition");
 
   await toggle.click();
   await expect(html).not.toHaveClass(/dark/);
+});
+
+test("theme toggle reveals through a composited view transition", async ({ page }) => {
+  const supported = await page.evaluate(
+    () => typeof document.startViewTransition === "function",
+  );
+  test.skip(!supported, "View Transitions API is not available in this browser");
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs");
+  await waitForHydration(page, "header");
+
+  const html = page.locator("html");
+  const toggle = page.getByRole("button", { name: "Toggle color theme" });
+
+  await toggle.click();
+  // The reveal marker is set synchronously with the click and removed once
+  // the view transition settles.
+  await expect(html).toHaveAttribute("data-theme-transition", "reveal");
+  await expect(html).toHaveClass(/dark/);
+  await expect(html).not.toHaveAttribute("data-theme-transition");
 });
 
 test("rapid double click toggles back to the original theme", async ({ page }) => {

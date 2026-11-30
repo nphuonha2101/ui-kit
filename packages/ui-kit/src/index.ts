@@ -10,8 +10,14 @@
 
 export { cn } from "./lib/utils";
 export type { IconComponent } from "./lib/utils";
+export { kitScope } from "./components/ui/_shared/scope";
 export { generateAccentVars, accentStyle } from "./lib/color";
 export type { AccentVars, ThemeMode } from "./lib/color";
+export { startThemeTransition, themeOriginFromEvent } from "./lib/theme-transition";
+export type {
+  ThemeTransitionOrigin,
+  ThemeTransitionOptions,
+} from "./lib/theme-transition";
 export { IconProvider, useKitIcon } from "./components/ui/_shared/icon-provider";
 export type {
   IconProviderProps,

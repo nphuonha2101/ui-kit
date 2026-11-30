@@ -26,6 +26,7 @@ import { meta as sliderMeta } from "./slider/meta";
 import { meta as switchMeta } from "./switch/meta";
 import { meta as textareaMeta } from "./textarea/meta";
 import { meta as timeFieldMeta } from "./time-field/meta";
+import { meta as tiptapMeta } from "./tiptap/meta";
 import { meta as alertDialogMeta } from "./alert-dialog/meta";
 import { meta as dialogMeta } from "./dialog/meta";
 import { meta as popoverMeta } from "./popover/meta";
@@ -87,6 +88,7 @@ export const registry: ComponentMeta[] = [
   switchMeta,
   textareaMeta,
   timeFieldMeta,
+  tiptapMeta,
   alertDialogMeta,
   dialogMeta,
   popoverMeta,

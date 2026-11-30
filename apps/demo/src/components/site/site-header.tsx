@@ -12,7 +12,15 @@ import {
   PaletteIcon,
   SunIcon,
 } from "@phosphor-icons/react";
-import { IconButton, Kbd, MobileNav, Popover, buttonVariants, cn } from "@nphuonha/ui-kit";
+import {
+  IconButton,
+  Kbd,
+  MobileNav,
+  Popover,
+  buttonVariants,
+  cn,
+  themeOriginFromEvent,
+} from "@nphuonha/ui-kit";
 import { AccentPicker } from "./accent-picker";
 import { BrandLogo } from "./brand-logo";
 import { useThemeSettings } from "./providers";
@@ -41,7 +49,7 @@ function navLinkClass(active: boolean) {
 export function SiteHeader() {
   const pathname = usePathname();
   const routePending = useRouteTransitionPending();
-  const { setDark, accent } = useThemeSettings();
+  const { toggleTheme, accent } = useThemeSettings();
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const navRef = React.useRef<HTMLElement>(null);
@@ -191,7 +199,7 @@ export function SiteHeader() {
               variant="ghost"
               size="icon"
               shape="pill"
-              onClick={() => setDark((current) => !current)}
+              onClick={(event) => toggleTheme(themeOriginFromEvent(event))}
             >
               <MoonIcon size={18} className="dark:hidden" />
               <SunIcon size={18} className="hidden dark:block" />
@@ -283,7 +291,7 @@ export function SiteHeader() {
                       variant="ghost"
                       size="icon"
                       shape="pill"
-                      onClick={() => setDark((current) => !current)}
+                      onClick={(event) => toggleTheme(themeOriginFromEvent(event))}
                     >
                       <MoonIcon size={18} className="dark:hidden" />
                       <SunIcon size={18} className="hidden dark:block" />

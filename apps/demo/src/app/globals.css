@@ -15,12 +15,24 @@ html {
   scroll-padding-top: 6rem;
 }
 
-/* Theme flips apply with transitions disabled for one frame. Animating fills
-   while gradients and rims swap instantly reads as a flash. */
+/* Theme flips run inside document.startViewTransition() (see the kit's
+   lib/theme-transition). Transitions stay disabled for the frame(s) where
+   CSS variables flip so the new snapshot captures settled colors — and the
+   no-API fallback still lands instantly instead of animating fills while
+   gradients and rims swap, which reads as a flash. */
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
   transition: none !important;
+}
+
+/* The view transition animates snapshot textures on the compositor. Disable
+   the default crossfade so the kit can drive a circular clip-path reveal
+   expanding from the clicked toggle instead. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Navigation feedback lives on the header logo instead of a page-wide bar.

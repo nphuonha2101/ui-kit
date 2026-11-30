@@ -42,3 +42,17 @@ test("Tiptap demo edits HTML and follows the kit theme", async ({ page }) => {
   const darkColor = await editor.evaluate((element) => getComputedStyle(element).color);
   expect(darkColor).not.toBe(lightColor);
 });
+
+test("Tiptap renders its placeholder for empty content", async ({ page }) => {
+  await page.goto("/docs/components/tiptap");
+  await waitForHydration(page, "header");
+
+  const editor = page.getByLabel("Demo editor");
+  await editor.fill("");
+  const empty = editor.locator("p").first();
+  await expect(empty).toHaveAttribute("data-placeholder", "Write something…");
+  const content = await empty.evaluate((element) =>
+    getComputedStyle(element, "::before").content,
+  );
+  expect(content).toContain("Write something");
+});

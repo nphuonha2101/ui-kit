@@ -32,7 +32,7 @@ export const releases: ReleaseMigration[] = [
     date: "2026-11-30",
     breaking: false,
     summary:
-      "Additive release: Tiptap adds an optional rich text editor with a tokenized toolbar, placeholder and light/dark theme support. Import from @nphuonha/ui-kit/tiptap; existing imports keep working.",
+      "Additive release: Tiptap adds an optional rich text editor with a tokenized toolbar, placeholder and light/dark themes. Theme toggles now reveal through a composited view transition with instant fallbacks. Existing imports keep working.",
     changes: [
       {
         id: "tiptap-editor-0-15-5",
@@ -44,6 +44,17 @@ export const releases: ReleaseMigration[] = [
           'import { Tiptap } from "@nphuonha/ui-kit/tiptap";\n\n<Tiptap content="<p>Hello</p>" onChange={(html) => save(html)} />',
         find: "rich text editor",
         fix: "Nothing required. Install the optional @tiptap/core, @tiptap/pm, @tiptap/react, @tiptap/starter-kit and @tiptap/extension-placeholder peers, then import from the /tiptap subpath. The main barrel stays Tiptap-free, and the editor inherits light/dark/accent tokens from [data-ui=\"kit\"].",
+      },
+      {
+        id: "theme-reveal-0-15-5",
+        kind: "behavior",
+        surface: "Theme",
+        before:
+          "Theme flips switched the dark class and CSS variables instantly, with component transitions suppressed for one frame.",
+        after:
+          'startThemeTransition(() => { root.classList.toggle("dark", dark); }, { origin });',
+        find: "classList.toggle(\"dark\"",
+        fix: "Nothing required. The demo wraps flips in startThemeTransition; browsers without the View Transitions API and prefers-reduced-motion users still get the instant flip.",
       },
     ],
   },

@@ -10,6 +10,31 @@ describe("Tiptap", () => {
     expect(screen.getByRole("button", { name: "Bold" })).toBeEnabled();
   });
 
+  it("applies the placeholder to empty editor nodes", () => {
+    render(<Tiptap ariaLabel="Notes" placeholder="Start writing…" />);
+    const editor = screen.getByLabelText("Notes");
+    expect(editor.querySelector("p.is-empty")).toHaveAttribute(
+      "data-placeholder",
+      "Start writing…",
+    );
+  });
+
+  it("merges custom classes into each slot", () => {
+    const { container } = render(
+      <Tiptap
+        ariaLabel="Notes"
+        classNames={{
+          root: "root-slot",
+          toolbar: "toolbar-slot",
+          editor: "editor-slot",
+        }}
+      />,
+    );
+    expect(container.firstChild).toHaveClass("root-slot");
+    expect(screen.getByRole("toolbar")).toHaveClass("toolbar-slot");
+    expect(screen.getByLabelText("Notes")).toHaveClass("editor-slot");
+  });
+
   it("can hide the toolbar", () => {
     render(<Tiptap toolbar={false} ariaLabel="Notes" />);
     expect(screen.queryByRole("toolbar")).not.toBeInTheDocument();

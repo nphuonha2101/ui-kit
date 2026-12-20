@@ -434,3 +434,108 @@ describe("DateTimePicker", () => {
     );
   });
 });
+
+describe("DateTimePicker dial time picker", () => {
+  it("renders the dial alongside the typing fallback", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <DateTimePicker
+        label="Reminder"
+        locale="en-US"
+        hourCycle={24}
+        defaultMonth={JANUARY_2026}
+        defaultValue={new Date(2026, 0, 15, 9, 30)}
+        timePicker="dial"
+        onValueChange={onValueChange}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Reminder" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(
+      within(dialog).getByRole("spinbutton", { name: "Hour" }),
+    ).toHaveValue("09");
+
+    const dial = within(dialog).getByRole("group", {
+      name: /Time dial, hour mode/,
+    });
+    dial.focus();
+    await user.keyboard("{ArrowUp}");
+
+    let value = onValueChange.mock.calls.at(-1)?.[0] as Date;
+    expect(value.getHours()).toBe(10);
+    expect(value.getMinutes()).toBe(30);
+
+    await user.click(within(dialog).getByRole("button", { name: "Edit minute" }));
+    await user.keyboard("{ArrowDown}");
+
+    value = onValueChange.mock.calls.at(-1)?.[0] as Date;
+    expect(value.getHours()).toBe(10);
+    expect(value.getMinutes()).toBe(29);
+  });
+
+  it("supports 12-hour AM/PM toggles on the dial", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <DateTimePicker
+        label="Reminder"
+        locale="en-US"
+        hourCycle={12}
+        defaultMonth={JANUARY_2026}
+        defaultValue={new Date(2026, 0, 15, 9, 30)}
+        timePicker="dial"
+        onValueChange={onValueChange}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Reminder" }));
+    const dialog = await screen.findByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "PM" }));
+
+    const value = onValueChange.mock.calls.at(-1)?.[0] as Date;
+    expect(value.getHours()).toBe(21);
+    expect(value.getMinutes()).toBe(30);
+    expect(
+      within(dialog).getByRole("spinbutton", { name: "AM/PM" }),
+    ).toHaveValue("PM");
+  });
+
+  it("lets a range endpoint be edited with the dial", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <DateTimePicker
+        mode="range"
+        label="Window"
+        locale="en-US"
+        hourCycle={24}
+        defaultMonth={JANUARY_2026}
+        defaultValue={{
+          from: new Date(2026, 0, 15, 9, 0),
+          to: new Date(2026, 0, 15, 17, 0),
+        }}
+        timePicker="dial"
+        onValueChange={onValueChange}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Window" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(
+      within(dialog).getByRole("group", { name: /Start time dial/ }),
+    ).toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole("button", { name: "End time" }));
+    const dial = within(dialog).getByRole("group", {
+      name: /End time dial, hour mode/,
+    });
+    dial.focus();
+    await user.keyboard("{ArrowDown}");
+
+    const range = onValueChange.mock.calls.at(-1)?.[0] as DateTimeRange;
+    expect(range.from?.getHours()).toBe(9);
+    expect(range.to?.getHours()).toBe(16);
+  });
+});

@@ -8,6 +8,7 @@ import {
   normalizeStep,
   parseTime,
   parseTimeToMinutes,
+  resolveHourCycle,
   roundMinuteToStep,
   type TimeParts,
 } from "../_shared/time-utils";
@@ -85,19 +86,6 @@ interface PartialTimeParts {
 }
 
 const EMPTY_PARTS: PartialTimeParts = { hour: null, minute: null };
-
-function resolveHourCycle(locale?: Intl.LocalesArgument): TimeFieldHourCycle {
-  try {
-    const resolved = new Intl.DateTimeFormat(locale, {
-      hour: "numeric",
-    }).resolvedOptions();
-    return resolved.hourCycle === "h11" || resolved.hourCycle === "h12"
-      ? 12
-      : 24;
-  } catch {
-    return 24;
-  }
-}
 
 function buildTimeDisplay(
   locale: Intl.LocalesArgument | undefined,

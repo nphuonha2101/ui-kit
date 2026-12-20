@@ -102,6 +102,31 @@ export function Example() {
     />
   );
 }`,
+    "date-time-picker-dial": `"use client";
+
+import * as React from "react";
+import { DateTimePicker } from "@nphuonha/ui-kit";
+
+export function Example() {
+  const [value, setValue] = React.useState<Date | null>(
+    new Date(2026, 0, 15, 14, 30),
+  );
+
+  return (
+    <DateTimePicker
+      label="Reminder"
+      description="Drag the clock hands or type the time."
+      locale="en-US"
+      hourCycle={12}
+      defaultMonth={new Date(2026, 0, 1)}
+      value={value}
+      onValueChange={setValue}
+      timePicker="dial"
+      clearable
+      showNow
+    />
+  );
+}`,
     "date-time-picker-states": `import { DateTimePicker } from "@nphuonha/ui-kit";
 
 export function Example() {

@@ -1231,6 +1231,12 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Minute increment used by the time fields."
     },
     {
+      "name": "timePicker",
+      "type": "\"field\" | \"dial\"",
+      "default": "\"field\"",
+      "description": "Time control shown inside the popup: the segmented TimeField or a draggable clock dial with the TimeField kept as a typing fallback."
+    },
+    {
       "name": "defaultTime",
       "type": "string",
       "default": "\"09:00\"",

@@ -13,6 +13,7 @@ import {
 } from "../_shared/time-utils";
 import { useKitIcon } from "../_shared/icon-provider";
 import { PickerTrigger } from "../_shared/picker-trigger";
+import { TimeDial } from "../_shared/time-dial";
 import { Button } from "../button";
 import {
   Calendar,
@@ -58,6 +59,12 @@ interface DateTimePickerBaseProps {
    * @default 1
    */
   step?: number;
+  /**
+   * Time control shown inside the popup: the segmented TimeField or a
+   * draggable clock dial with the TimeField kept as a typing fallback.
+   * @default "field"
+   */
+  timePicker?: "field" | "dial";
   /**
    * Time used when a date is picked and no time has been chosen yet.
    * @default "09:00"
@@ -181,6 +188,7 @@ export const DateTimePicker = React.forwardRef<
     showOutsideDays,
     hourCycle,
     step,
+    timePicker = "field",
     defaultTime,
     defaultEndTime,
     disabled,
@@ -231,6 +239,7 @@ export const DateTimePicker = React.forwardRef<
   const [internalRange, setInternalRange] =
     React.useState<DateTimeRange>(defaultRange);
   const [open, setOpen] = React.useState(false);
+  const [activeTime, setActiveTime] = React.useState<"from" | "to">("from");
   const controlled = props.value !== undefined;
 
   const value = controlled
@@ -264,6 +273,7 @@ export const DateTimePicker = React.forwardRef<
     if (!open) return;
     setFromTime(selectedFrom ? toTimeValue(selectedFrom) : resolvedDefaultTime);
     setToTime(selectedTo ? toTimeValue(selectedTo) : resolvedDefaultEndTime);
+    setActiveTime("from");
     // Refresh drafts each time the popup opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -475,6 +485,11 @@ export const DateTimePicker = React.forwardRef<
     [ariaDescribedBy, descriptionId, errorId, requiredId]
       .filter(Boolean)
       .join(" ") || undefined;
+  const dialTimeValue = activeTime === "to" ? toTime : fromTime;
+  const dialTimeMin = activeTime === "to" ? toMin : fromMin;
+  const dialTimeMax = activeTime === "to" ? toMax : fromMax;
+  const dialTimeChange =
+    activeTime === "to" ? handleToTimeChange : handleFromTimeChange;
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
@@ -524,7 +539,7 @@ export const DateTimePicker = React.forwardRef<
               : "Choose a date and time"
         }
         className={cn(
-          "w-auto max-w-[calc(100vw-1rem)] p-2.5",
+          "w-auto max-w-[calc(100vw-1rem)] max-h-[min(85vh,42rem)] overflow-y-auto p-2.5",
           popoverClassName,
         )}
         trigger={
@@ -583,31 +598,102 @@ export const DateTimePicker = React.forwardRef<
           <div
             className={cn(
               "flex flex-col gap-3",
-              isRange ? "sm:w-40" : "sm:w-36",
+              isRange
+                ? timePicker === "dial"
+                  ? "sm:w-56"
+                  : "sm:w-40"
+                : timePicker === "dial"
+                  ? "sm:w-52"
+                  : "sm:w-36",
             )}
           >
-            <TimeField
-              label={isRange ? "Start time" : "Time"}
-              value={fromTime}
-              onValueChange={handleFromTimeChange}
-              hourCycle={hourCycle}
-              step={step}
-              min={isRange ? fromMin : singleMin}
-              max={isRange ? fromMax : singleMax}
-              locale={locale}
-            />
-            {isRange ? (
-              <TimeField
-                label="End time"
-                value={toTime}
-                onValueChange={handleToTimeChange}
-                hourCycle={hourCycle}
-                step={step}
-                min={toMin}
-                max={toMax}
-                locale={locale}
-              />
-            ) : null}
+            {timePicker === "dial" ? (
+              <>
+                {isRange ? (
+                  <div
+                    role="group"
+                    aria-label="Time to edit"
+                    className="surface-curved-soft relative inline-flex self-start rounded-pill bg-surface p-1"
+                  >
+                    {(["from", "to"] as const).map((endpoint) => (
+                      <button
+                        key={endpoint}
+                        type="button"
+                        aria-pressed={activeTime === endpoint}
+                        onClick={() => setActiveTime(endpoint)}
+                        className={cn(
+                          "rounded-pill px-3 py-1 text-xs font-medium outline-none transition-colors duration-[var(--duration-ui)] ease-[var(--ease-out-ui)] focus-visible:ring-2 focus-visible:ring-ring/40",
+                          activeTime === endpoint
+                            ? "bg-card text-foreground shadow-[var(--shadow-control)]"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {endpoint === "from" ? "Start time" : "End time"}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                <TimeDial
+                  className="mx-auto"
+                  value={dialTimeValue}
+                  onValueChange={dialTimeChange}
+                  hourCycle={hourCycle}
+                  locale={locale}
+                  step={step}
+                  min={dialTimeMin}
+                  max={dialTimeMax}
+                  disabled={disabled}
+                  aria-label={
+                    isRange
+                      ? activeTime === "to"
+                        ? "End time dial"
+                        : "Start time dial"
+                      : "Time dial"
+                  }
+                />
+                <TimeField
+                  label={
+                    isRange
+                      ? activeTime === "to"
+                        ? "End time"
+                        : "Start time"
+                      : "Time"
+                  }
+                  value={dialTimeValue}
+                  onValueChange={dialTimeChange}
+                  hourCycle={hourCycle}
+                  step={step}
+                  min={dialTimeMin}
+                  max={dialTimeMax}
+                  locale={locale}
+                />
+              </>
+            ) : (
+              <>
+                <TimeField
+                  label={isRange ? "Start time" : "Time"}
+                  value={fromTime}
+                  onValueChange={handleFromTimeChange}
+                  hourCycle={hourCycle}
+                  step={step}
+                  min={isRange ? fromMin : singleMin}
+                  max={isRange ? fromMax : singleMax}
+                  locale={locale}
+                />
+                {isRange ? (
+                  <TimeField
+                    label="End time"
+                    value={toTime}
+                    onValueChange={handleToTimeChange}
+                    hourCycle={hourCycle}
+                    step={step}
+                    min={toMin}
+                    max={toMax}
+                    locale={locale}
+                  />
+                ) : null}
+              </>
+            )}
           </div>
         </div>
 

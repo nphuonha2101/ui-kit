@@ -147,6 +147,9 @@ const dateTimePickerdateTimePickerConstraintsExample = dynamic(() =>
 const dateTimePickerdateTimePickerActionsExample = dynamic(() =>
   import("./date-time-picker/demo").then((module) => module.examples["date-time-picker-actions"]),
 );
+const dateTimePickerdateTimePickerDialExample = dynamic(() =>
+  import("./date-time-picker/demo").then((module) => module.examples["date-time-picker-dial"]),
+);
 const dateTimePickerdateTimePickerStatesExample = dynamic(() =>
   import("./date-time-picker/demo").then((module) => module.examples["date-time-picker-states"]),
 );
@@ -364,6 +367,7 @@ export const exampleMap: Record<string, React.ComponentType> = {
   "date-time-picker-range": dateTimePickerdateTimePickerRangeExample,
   "date-time-picker-constraints": dateTimePickerdateTimePickerConstraintsExample,
   "date-time-picker-actions": dateTimePickerdateTimePickerActionsExample,
+  "date-time-picker-dial": dateTimePickerdateTimePickerDialExample,
   "date-time-picker-states": dateTimePickerdateTimePickerStatesExample,
   "fieldset-disabled": fieldsetfieldsetDisabledExample,
   "file-upload-controlled": fileUploadfileUploadControlledExample,

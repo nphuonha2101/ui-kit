@@ -28,6 +28,26 @@ export interface ReleaseMigration {
  */
 export const releases: ReleaseMigration[] = [
   {
+    version: "0.17.0",
+    date: "2026-12-20",
+    breaking: false,
+    summary:
+      "Minor release: DateTimePicker gains an optional draggable clock dial with 12/24-hour rings, step snapping, min/max constraints, keyboard support and the segmented TimeField kept as a typing fallback. Checkbox, RadioGroup, Select, Sheet, Slider and FileUpload also receive tokenized motion polish. Existing imports and the default field picker keep working.",
+    changes: [
+      {
+        id: "dial-time-picker-0-17-0",
+        kind: "additive",
+        surface: "DateTimePicker",
+        before:
+          "DateTimePicker only exposed the segmented TimeField inside its popup, so picking a time meant typing or stepping each segment with the keyboard.",
+        after:
+          '<DateTimePicker label="Reminder" value={value} onValueChange={setValue} timePicker="dial" />',
+        find: "<DateTimePicker",
+        fix: 'Nothing required. Pass timePicker="dial" to show the clock dial inside the popup; the segmented TimeField stays below as a typing fallback and timePicker defaults to "field". The dial supports 12/24-hour cycles, step snapping, min/max limits, pointer drag and arrow keys.',
+      },
+    ],
+  },
+  {
     version: "0.16.0",
     date: "2026-12-20",
     breaking: false,

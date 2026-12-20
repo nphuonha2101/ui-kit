@@ -435,7 +435,12 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
             dropzoneClassName,
           )}
         >
-          <span className="flex size-11 items-center justify-center rounded-pill bg-primary-soft text-primary-soft-foreground">
+          <span
+            className={cn(
+              "flex size-11 items-center justify-center rounded-pill bg-primary-soft text-primary-soft-foreground transition-[scale,transform] duration-[var(--duration-ui)] ease-[var(--ease-out-ui)]",
+              dragging && "motion-safe:scale-105",
+            )}
+          >
             <DropzoneIcon size={20} />
           </span>
           <span className="flex flex-col gap-1">

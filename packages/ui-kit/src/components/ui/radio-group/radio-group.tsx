@@ -92,9 +92,9 @@ export function RadioGroup({
                     disabled={opt.disabled}
                     aria-labelledby={`${optionId}-label`}
                     aria-describedby={opt.description ? `${optionId}-description` : undefined}
-                    className="surface-inset mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-field outline-none transition-[background-color,box-shadow] duration-[var(--duration-ui)] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[checked]:bg-primary"
+                    className="surface-inset mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-field outline-none transition-[background-color,box-shadow] duration-[var(--duration-ui)] ease-[var(--ease-out-ui)] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[checked]:bg-primary"
                   >
-                    <Radio.Indicator className="size-2 rounded-full bg-primary-foreground data-[unchecked]:hidden" />
+                    <Radio.Indicator className="size-2 rounded-full bg-primary-foreground transition-[scale,opacity] duration-[var(--duration-ui)] ease-[var(--ease-out-ui)] data-[starting-style]:scale-50 data-[starting-style]:opacity-0 data-[ending-style]:scale-50 data-[ending-style]:opacity-0" />
                   </Radio.Root>
                   <span className="grid gap-0.5">
                     <span id={`${optionId}-label`} className="font-medium leading-none text-foreground">

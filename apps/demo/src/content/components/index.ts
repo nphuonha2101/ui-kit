@@ -37,9 +37,12 @@ import { meta as bottomNavMeta } from "./bottom-nav/meta";
 import { meta as breadcrumbMeta } from "./breadcrumb/meta";
 import { meta as desktopNavMeta } from "./desktop-nav/meta";
 import { meta as mobileNavMeta } from "./mobile-nav/meta";
+import { meta as pageHeaderMeta } from "./page-header/meta";
 import { meta as paginationMeta } from "./pagination/meta";
+import { meta as sidebarMeta } from "./sidebar/meta";
 import { meta as tabsMeta } from "./tabs/meta";
 import { meta as accordionMeta } from "./accordion/meta";
+import { meta as activityFeedMeta } from "./activity-feed/meta";
 import { meta as avatarMeta } from "./avatar/meta";
 import { meta as badgeMeta } from "./badge/meta";
 import { meta as cardMeta } from "./card/meta";
@@ -48,6 +51,7 @@ import { meta as dataTableMeta } from "./data-table/meta";
 import { meta as kbdMeta } from "./kbd/meta";
 import { meta as scrollAreaMeta } from "./scroll-area/meta";
 import { meta as separatorMeta } from "./separator/meta";
+import { meta as statCardMeta } from "./stat-card/meta";
 import { meta as tableMeta } from "./table/meta";
 import { meta as alertMeta } from "./alert/meta";
 import { meta as emptyStateMeta } from "./empty-state/meta";
@@ -99,9 +103,12 @@ export const registry: ComponentMeta[] = [
   breadcrumbMeta,
   desktopNavMeta,
   mobileNavMeta,
+  pageHeaderMeta,
   paginationMeta,
+  sidebarMeta,
   tabsMeta,
   accordionMeta,
+  activityFeedMeta,
   avatarMeta,
   badgeMeta,
   cardMeta,
@@ -110,6 +117,7 @@ export const registry: ComponentMeta[] = [
   kbdMeta,
   scrollAreaMeta,
   separatorMeta,
+  statCardMeta,
   tableMeta,
   alertMeta,
   emptyStateMeta,

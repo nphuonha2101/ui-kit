@@ -28,6 +28,26 @@ export interface ReleaseMigration {
  */
 export const releases: ReleaseMigration[] = [
   {
+    version: "0.16.0",
+    date: "2026-12-14",
+    breaking: false,
+    summary:
+      "Minor release: dashboard primitives land as first-party components. Sidebar adds grouped navigation, nested submenus and a collapsed rail, PageHeader and StatCard cover page titles and KPIs, and ActivityFeed renders recent events. Existing imports, props and CSS entry points keep working.",
+    changes: [
+      {
+        id: "dashboard-primitives-0-16-0",
+        kind: "additive",
+        surface: "Sidebar, PageHeader, StatCard, ActivityFeed",
+        before:
+          "Dashboard shells had to assemble navigation rails, KPI cards, page headers and activity timelines from lower-level primitives.",
+        after:
+          'import { ActivityFeed, PageHeader, Sidebar, StatCard } from "@nphuonha/ui-kit";',
+        find: "dashboard",
+        fix: "Nothing required. Sidebar takes labeled groups with nested items and optional brand/footer slots, PageHeader takes title/description/actions, StatCard takes a label, value, trend and visual slot, and ActivityFeed takes an items array. All four are also available from component subpaths.",
+      },
+    ],
+  },
+  {
     version: "0.15.5",
     date: "2026-11-30",
     breaking: false,

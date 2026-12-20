@@ -173,7 +173,7 @@ toggle.addEventListener("click", (event) => {
             code={`import { kitScope } from "@nphuonha/ui-kit";
 
 createPortal(
-  <div {...kitScope} className="surface-curved rounded-card bg-popover p-1">
+  <div {...kitScope} className="surface-curved relative rounded-card bg-popover p-1">
     <Toolbar />
   </div>,
   document.body,

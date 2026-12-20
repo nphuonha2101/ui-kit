@@ -90,7 +90,7 @@ Surface treatments, shadow levels, radii and semantic fills are documented with 
 
 ## Components
 
-`Accordion`, `Alert`, `AlertDialog`, `Avatar`, `Badge`, `BottomNav`, `Breadcrumb`, `Button`, `ButtonLink`, `Calendar`, `Card`, `Checkbox`, `CheckboxGroup`, `Collapsible`, `ColorPicker`, `Combobox`, `DataTable`, `DatePicker`, `DateTimePicker`, `DesktopNav`, `Dialog`, `EmptyState`, `Field`, `Fieldset`, `FileUpload`, `IconButton`, `Input`, `Kbd`, `Label`, `Menu`, `Meter`, `MobileNav`, `NumberField`, `OTPField`, `Pagination`, `Popover`, `PreviewCard`, `Progress`, `RadioGroup`, `ScrollArea`, `Select`, `Separator`, `Sheet`, `Skeleton`, `Slider`, `Spinner`, `Switch`, `Table`, `Tabs`, `Textarea`, `TimeField`, `Tiptap`, `Toaster`, `Toggle`, `ToggleGroup`, `Toolbar`, `Tooltip`.
+`Accordion`, `ActivityFeed`, `Alert`, `AlertDialog`, `Avatar`, `Badge`, `BottomNav`, `Breadcrumb`, `Button`, `ButtonLink`, `Calendar`, `Card`, `Checkbox`, `CheckboxGroup`, `Collapsible`, `ColorPicker`, `Combobox`, `DataTable`, `DatePicker`, `DateTimePicker`, `DesktopNav`, `Dialog`, `EmptyState`, `Field`, `Fieldset`, `FileUpload`, `IconButton`, `Input`, `Kbd`, `Label`, `Menu`, `Meter`, `MobileNav`, `NumberField`, `OTPField`, `PageHeader`, `Pagination`, `Popover`, `PreviewCard`, `Progress`, `RadioGroup`, `ScrollArea`, `Select`, `Separator`, `Sheet`, `Sidebar`, `Skeleton`, `Slider`, `Spinner`, `StatCard`, `Switch`, `Table`, `Tabs`, `Textarea`, `TimeField`, `Tiptap`, `Toaster`, `Toggle`, `ToggleGroup`, `Toolbar`, `Tooltip`.
 
 Each component page includes a live preview, copyable code, props and examples:
 
@@ -163,6 +163,44 @@ const items: DesktopNavItem[] = [
 ```
 
 The component docs include a three-segment header with logo/actions, a plain logo nav and a responsive `Sheet` menu for mobile.
+
+## Dashboard
+
+`Sidebar`, `PageHeader`, `StatCard` and `ActivityFeed` cover the common dashboard shell without adding a chart engine:
+
+```tsx
+import {
+  ActivityFeed,
+  Button,
+  PageHeader,
+  Sidebar,
+  StatCard,
+} from "@nphuonha/ui-kit";
+
+<div className="flex min-h-svh">
+  <Sidebar groups={groups} brand={<Brand />} footer={<Account />} />
+
+  <main className="min-w-0 flex-1 p-6">
+    <PageHeader
+      title="Overview"
+      description="What changed in the workspace this week."
+      actions={<Button>New project</Button>}
+    />
+
+    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <StatCard
+        label="Active users"
+        value="12,480"
+        trend={{ value: 8.1, label: "vs last month" }}
+      />
+    </div>
+
+    <ActivityFeed items={events} className="mt-8 max-w-xl" />
+  </main>
+</div>
+```
+
+Use `MobileNav` with the same items for small screens. `Sidebar` items can nest; parents expand inline and open a multi-level flyout in the collapsed rail. `StatCard.visual` accepts a sparkline, mini bars or any chart you already use — the kit ships no chart dependency.
 
 ## AI agents
 

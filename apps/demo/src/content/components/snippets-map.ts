@@ -39,9 +39,12 @@ import { snippets as bottomNavSnippets } from "./bottom-nav/snippets";
 import { snippets as breadcrumbSnippets } from "./breadcrumb/snippets";
 import { snippets as desktopNavSnippets } from "./desktop-nav/snippets";
 import { snippets as mobileNavSnippets } from "./mobile-nav/snippets";
+import { snippets as pageHeaderSnippets } from "./page-header/snippets";
 import { snippets as paginationSnippets } from "./pagination/snippets";
+import { snippets as sidebarSnippets } from "./sidebar/snippets";
 import { snippets as tabsSnippets } from "./tabs/snippets";
 import { snippets as accordionSnippets } from "./accordion/snippets";
+import { snippets as activityFeedSnippets } from "./activity-feed/snippets";
 import { snippets as avatarSnippets } from "./avatar/snippets";
 import { snippets as badgeSnippets } from "./badge/snippets";
 import { snippets as cardSnippets } from "./card/snippets";
@@ -50,6 +53,7 @@ import { snippets as dataTableSnippets } from "./data-table/snippets";
 import { snippets as kbdSnippets } from "./kbd/snippets";
 import { snippets as scrollAreaSnippets } from "./scroll-area/snippets";
 import { snippets as separatorSnippets } from "./separator/snippets";
+import { snippets as statCardSnippets } from "./stat-card/snippets";
 import { snippets as tableSnippets } from "./table/snippets";
 import { snippets as alertSnippets } from "./alert/snippets";
 import { snippets as emptyStateSnippets } from "./empty-state/snippets";
@@ -99,9 +103,12 @@ const snippetsMap: Record<string, ComponentSnippets> = {
   "breadcrumb": breadcrumbSnippets,
   "desktop-nav": desktopNavSnippets,
   "mobile-nav": mobileNavSnippets,
+  "page-header": pageHeaderSnippets,
   "pagination": paginationSnippets,
+  "sidebar": sidebarSnippets,
   "tabs": tabsSnippets,
   "accordion": accordionSnippets,
+  "activity-feed": activityFeedSnippets,
   "avatar": avatarSnippets,
   "badge": badgeSnippets,
   "card": cardSnippets,
@@ -110,6 +117,7 @@ const snippetsMap: Record<string, ComponentSnippets> = {
   "kbd": kbdSnippets,
   "scroll-area": scrollAreaSnippets,
   "separator": separatorSnippets,
+  "stat-card": statCardSnippets,
   "table": tableSnippets,
   "alert": alertSnippets,
   "empty-state": emptyStateSnippets,

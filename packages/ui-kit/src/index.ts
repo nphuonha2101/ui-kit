@@ -26,6 +26,7 @@ export type {
 } from "./components/ui/_shared/icon-provider";
 
 export * from "./components/ui/accordion";
+export * from "./components/ui/activity-feed";
 export * from "./components/ui/alert";
 export * from "./components/ui/alert-dialog";
 export * from "./components/ui/avatar";
@@ -60,6 +61,7 @@ export * from "./components/ui/meter";
 export * from "./components/ui/mobile-nav";
 export * from "./components/ui/number-field";
 export * from "./components/ui/otp-field";
+export * from "./components/ui/page-header";
 export * from "./components/ui/pagination";
 export * from "./components/ui/popover";
 export * from "./components/ui/preview-card";
@@ -69,9 +71,11 @@ export * from "./components/ui/scroll-area";
 export * from "./components/ui/select";
 export * from "./components/ui/separator";
 export * from "./components/ui/sheet";
+export * from "./components/ui/sidebar";
 export * from "./components/ui/skeleton";
 export * from "./components/ui/slider";
 export * from "./components/ui/spinner";
+export * from "./components/ui/stat-card";
 export * from "./components/ui/switch";
 export * from "./components/ui/table";
 export * from "./components/ui/tabs";

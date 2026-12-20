@@ -30,7 +30,10 @@ function ToolbarDemo() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div className="w-full overflow-x-auto">
-        <Toolbar aria-label="Text formatting" className="mx-auto w-full max-w-xl">
+        <Toolbar
+          aria-label="Text formatting"
+          className="mx-auto w-full min-w-max max-w-xl"
+        >
           <ToolbarGroup aria-label="History">
             <ToolbarButton aria-label="Undo">
               <ArrowCounterClockwiseIcon size={16} />

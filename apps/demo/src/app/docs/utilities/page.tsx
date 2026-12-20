@@ -146,8 +146,10 @@ export default function UtilitiesPage() {
             ))}
           </div>
           <p className="text-sm leading-7 text-muted-foreground">
-            <code className="text-[13px] font-semibold text-foreground">surface-curved</code> uses a
-            pseudo-element for its rim, so the element needs{" "}
+            <code className="text-[13px] font-semibold text-foreground">surface-curved</code>,{" "}
+            <code className="text-[13px] font-semibold text-foreground">surface-curved-soft</code>{" "}
+            and <code className="text-[13px] font-semibold text-foreground">surface-curved-pill</code>{" "}
+            use a pseudo-element for their rim, so the element needs{" "}
             <code className="text-[13px] font-semibold text-foreground">relative</code>.
           </p>
           <CodeBlock
@@ -156,7 +158,7 @@ export default function UtilitiesPage() {
   ...
 </div>
 
-<div className="surface-curved-soft rounded-control bg-field">
+<div className="surface-curved-soft relative rounded-control bg-field">
   ...
 </div>
 

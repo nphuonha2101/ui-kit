@@ -149,7 +149,7 @@ import { Button, Card, CardContent, Input } from "@nphuonha/ui-kit";
 ## Base UI coverage
 
 - Base UI primitives: Dialog, AlertDialog, Sheet, Popover, Menu, Select, Combobox, ContextMenu, Tooltip, PreviewCard, Tabs, Accordion, Collapsible, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider, NumberField, OTPField, Toggle, ToggleGroup, Toolbar, Progress, Meter, Avatar, ScrollArea, Fieldset.
-- First-party controls (Base UI 1.9 has no primitive): Calendar, DatePicker, DateTimePicker, TimeField, ColorPicker, DataTable, Table, FileUpload, Input, Textarea, Button, Badge, Card, Alert, Breadcrumb, Pagination, BottomNav, DesktopNav, MobileNav, Field/Form, Kbd, Skeleton, Spinner, EmptyState.
+- First-party controls (Base UI 1.9 has no primitive): Calendar, DatePicker, DateTimePicker, TimeField, ColorPicker, DataTable, Table, FileUpload, Input, Textarea, Button, Badge, Card, Alert, Breadcrumb, Pagination, BottomNav, DesktopNav, MobileNav, Sidebar, PageHeader, StatCard, ActivityFeed, Field/Form, Kbd, Skeleton, Spinner, EmptyState.
 - Third-party engines: Toaster uses sonner; DataTable uses TanStack Table and Virtual on top of the kit's Table primitives; Tiptap is an optional rich text engine imported from @nphuonha/ui-kit/tiptap (install the @tiptap/* peers to use it).
 - First-party controls must keep the same focus, keyboard, ARIA and validation contract as Base UI-backed components.
 
@@ -160,6 +160,7 @@ import { Button, Card, CardContent, Input } from "@nphuonha/ui-kit";
 - Do not hardcode colors unless you are overriding a documented token.
 - Use cn from "@nphuonha/ui-kit" when merging class names.
 - Buttons accept startIcon/endIcon. IconButton requires an aria-label. BottomNav and DesktopNav items accept activeIcon for the selected state.
+- For dashboard shells, compose Sidebar (grouped nav, nested flyouts + collapsed rail), PageHeader (title/actions), StatCard (KPI + trend + visual slot) and ActivityFeed (timeline). Use MobileNav with the same items on small screens; StatCard.visual accepts your own sparkline or chart.
 - For required fields, set required on FormField (RHF) or Field (native) together with validation rules; controls that own their label also accept required standalone.
 - Use generateAccentVars(color, mode) or accentStyle(color, mode) to create an accent palette; put the variables on the root that carries data-ui="kit".
 - For smaller bundles, import from a component subpath: @nphuonha/ui-kit/button, @nphuonha/ui-kit/input, @nphuonha/ui-kit/dialog.

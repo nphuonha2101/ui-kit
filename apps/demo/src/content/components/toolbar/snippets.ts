@@ -25,7 +25,7 @@ import {
 export function Example() {
   return (
     <div className="w-full overflow-x-auto">
-      <Toolbar aria-label="Text formatting" className="mx-auto w-full max-w-xl">
+      <Toolbar aria-label="Text formatting" className="mx-auto w-full min-w-max max-w-xl">
         <ToolbarGroup aria-label="History">
           <ToolbarButton aria-label="Undo">
             <ArrowCounterClockwiseIcon size={16} />

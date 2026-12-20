@@ -1,6 +1,6 @@
 {
   "name": "@nphuonha/ui-kit",
-  "version": "0.15.5",
+  "version": "0.16.0",
   "description": "Solid, clean, flat, modern React UI kit (Base UI + Tailwind v4).",
   "license": "MIT",
   "author": "nphuonha",
@@ -41,6 +41,11 @@
       "types": "./dist/components/ui/accordion/index.d.ts",
       "import": "./dist/components/ui/accordion/index.js",
       "default": "./dist/components/ui/accordion/index.js"
+    },
+    "./activity-feed": {
+      "types": "./dist/components/ui/activity-feed/index.d.ts",
+      "import": "./dist/components/ui/activity-feed/index.js",
+      "default": "./dist/components/ui/activity-feed/index.js"
     },
     "./alert": {
       "types": "./dist/components/ui/alert/index.d.ts",
@@ -212,6 +217,11 @@
       "import": "./dist/components/ui/otp-field/index.js",
       "default": "./dist/components/ui/otp-field/index.js"
     },
+    "./page-header": {
+      "types": "./dist/components/ui/page-header/index.d.ts",
+      "import": "./dist/components/ui/page-header/index.js",
+      "default": "./dist/components/ui/page-header/index.js"
+    },
     "./pagination": {
       "types": "./dist/components/ui/pagination/index.d.ts",
       "import": "./dist/components/ui/pagination/index.js",
@@ -257,6 +267,11 @@
       "import": "./dist/components/ui/sheet/index.js",
       "default": "./dist/components/ui/sheet/index.js"
     },
+    "./sidebar": {
+      "types": "./dist/components/ui/sidebar/index.d.ts",
+      "import": "./dist/components/ui/sidebar/index.js",
+      "default": "./dist/components/ui/sidebar/index.js"
+    },
     "./skeleton": {
       "types": "./dist/components/ui/skeleton/index.d.ts",
       "import": "./dist/components/ui/skeleton/index.js",
@@ -271,6 +286,11 @@
       "types": "./dist/components/ui/spinner/index.d.ts",
       "import": "./dist/components/ui/spinner/index.js",
       "default": "./dist/components/ui/spinner/index.js"
+    },
+    "./stat-card": {
+      "types": "./dist/components/ui/stat-card/index.d.ts",
+      "import": "./dist/components/ui/stat-card/index.js",
+      "default": "./dist/components/ui/stat-card/index.js"
     },
     "./switch": {
       "types": "./dist/components/ui/switch/index.d.ts",

@@ -2,6 +2,7 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import {
   Accordion,
+  ActivityFeed,
   Alert,
   AlertDialog,
   Avatar,
@@ -40,6 +41,7 @@ import {
   Label,
   MobileNav,
   NumberField,
+  PageHeader,
   Pagination,
   Popover,
   Progress,
@@ -48,9 +50,11 @@ import {
   Select,
   Separator,
   Sheet,
+  Sidebar,
   Skeleton,
   Slider,
   Spinner,
+  StatCard,
   Switch,
   Table,
   TableBody,
@@ -161,6 +165,31 @@ export const ssrFixtures: SsrFixture[] = [
             content: "Ships in 2-3 business days.",
           },
           { value: "returns", title: "Returns", content: "30-day return window." },
+        ]}
+      />
+    ),
+  },
+  {
+    name: "ActivityFeed",
+    render: () => (
+      <ActivityFeed
+        items={[
+          {
+            id: "invite",
+            title: "Mai invited three teammates",
+            description: "Product workspace",
+            timestamp: "2m ago",
+            dateTime: "2026-12-14T10:42:00Z",
+            icon: TestIcon,
+            tone: "primary",
+          },
+          {
+            id: "paid",
+            title: "Invoice paid",
+            timestamp: "1h ago",
+            dateTime: "2026-12-14T09:42:00Z",
+            href: "/invoices/1",
+          },
         ]}
       />
     ),
@@ -387,6 +416,17 @@ export const ssrFixtures: SsrFixture[] = [
     render: () => <NumberField label="Quantity" defaultValue={1} min={0} />,
   },
   {
+    name: "PageHeader",
+    render: () => (
+      <PageHeader
+        breadcrumb={<span>Workspace / Team</span>}
+        title="Team members"
+        description="Invite teammates and manage their access."
+        actions={<Button>Invite</Button>}
+      />
+    ),
+  },
+  {
     name: "Pagination",
     render: () => <Pagination pageCount={12} defaultPage={4} />,
   },
@@ -439,6 +479,31 @@ export const ssrFixtures: SsrFixture[] = [
     ),
   },
   {
+    name: "Sidebar",
+    render: () => (
+      <Sidebar
+        groups={[
+          {
+            label: "Workspace",
+            items: [
+              { value: "overview", label: "Overview", icon: TestIcon },
+              {
+                value: "reports",
+                label: "Reports",
+                icon: TestIcon,
+                badge: 2,
+                children: [{ value: "revenue", label: "Revenue" }],
+              },
+            ],
+          },
+        ]}
+        defaultValue="revenue"
+        brand={<span>Acme</span>}
+        footer={<span>mai@acme.com</span>}
+      />
+    ),
+  },
+  {
     name: "Skeleton",
     render: () => <Skeleton className="h-4 w-40" />,
   },
@@ -456,6 +521,18 @@ export const ssrFixtures: SsrFixture[] = [
   {
     name: "Spinner",
     render: () => <Spinner />,
+  },
+  {
+    name: "StatCard",
+    render: () => (
+      <StatCard
+        label="Active users"
+        value="12,480"
+        hint="Last 30 days"
+        icon={TestIcon}
+        trend={{ value: 12.4, label: "vs last month" }}
+      />
+    ),
   },
   {
     name: "Switch",

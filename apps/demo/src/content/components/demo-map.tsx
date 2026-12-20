@@ -42,9 +42,12 @@ const bottomNavDemo = dynamic(() => import("./bottom-nav/demo").then((module) =>
 const breadcrumbDemo = dynamic(() => import("./breadcrumb/demo").then((module) => module.demo));
 const desktopNavDemo = dynamic(() => import("./desktop-nav/demo").then((module) => module.demo));
 const mobileNavDemo = dynamic(() => import("./mobile-nav/demo").then((module) => module.demo));
+const pageHeaderDemo = dynamic(() => import("./page-header/demo").then((module) => module.demo));
 const paginationDemo = dynamic(() => import("./pagination/demo").then((module) => module.demo));
+const sidebarDemo = dynamic(() => import("./sidebar/demo").then((module) => module.demo));
 const tabsDemo = dynamic(() => import("./tabs/demo").then((module) => module.demo));
 const accordionDemo = dynamic(() => import("./accordion/demo").then((module) => module.demo));
+const activityFeedDemo = dynamic(() => import("./activity-feed/demo").then((module) => module.demo));
 const avatarDemo = dynamic(() => import("./avatar/demo").then((module) => module.demo));
 const badgeDemo = dynamic(() => import("./badge/demo").then((module) => module.demo));
 const cardDemo = dynamic(() => import("./card/demo").then((module) => module.demo));
@@ -53,6 +56,7 @@ const dataTableDemo = dynamic(() => import("./data-table/demo").then((module) =>
 const kbdDemo = dynamic(() => import("./kbd/demo").then((module) => module.demo));
 const scrollAreaDemo = dynamic(() => import("./scroll-area/demo").then((module) => module.demo));
 const separatorDemo = dynamic(() => import("./separator/demo").then((module) => module.demo));
+const statCardDemo = dynamic(() => import("./stat-card/demo").then((module) => module.demo));
 const tableDemo = dynamic(() => import("./table/demo").then((module) => module.demo));
 const alertDemo = dynamic(() => import("./alert/demo").then((module) => module.demo));
 const emptyStateDemo = dynamic(() => import("./empty-state/demo").then((module) => module.demo));
@@ -194,6 +198,12 @@ const desktopNavdesktopNavHeaderExample = dynamic(() =>
 const mobileNavmobileNavLargeExample = dynamic(() =>
   import("./mobile-nav/demo").then((module) => module.examples["mobile-nav-large"]),
 );
+const pageHeaderpageHeaderCompactExample = dynamic(() =>
+  import("./page-header/demo").then((module) => module.examples["page-header-compact"]),
+);
+const sidebarsidebarCollapsedExample = dynamic(() =>
+  import("./sidebar/demo").then((module) => module.examples["sidebar-collapsed"]),
+);
 const tabstabsSettingsExample = dynamic(() =>
   import("./tabs/demo").then((module) => module.examples["tabs-settings"]),
 );
@@ -202,6 +212,9 @@ const accordionaccordionMultipleExample = dynamic(() =>
 );
 const accordionaccordionSeparatedExample = dynamic(() =>
   import("./accordion/demo").then((module) => module.examples["accordion-separated"]),
+);
+const activityFeedactivityFeedCompactExample = dynamic(() =>
+  import("./activity-feed/demo").then((module) => module.examples["activity-feed-compact"]),
 );
 const avataravatarSizesExample = dynamic(() =>
   import("./avatar/demo").then((module) => module.examples["avatar-sizes"]),
@@ -232,6 +245,9 @@ const dataTabledataTableVirtualizedExample = dynamic(() =>
 );
 const scrollAreascrollAreaHiddenScrollbarExample = dynamic(() =>
   import("./scroll-area/demo").then((module) => module.examples["scroll-area-hidden-scrollbar"]),
+);
+const statCardstatCardVisualExample = dynamic(() =>
+  import("./stat-card/demo").then((module) => module.examples["stat-card-visual"]),
 );
 const metermeterThresholdsExample = dynamic(() =>
   import("./meter/demo").then((module) => module.examples["meter-thresholds"]),
@@ -295,9 +311,12 @@ export const demoMap: Record<string, React.ComponentType> = {
   "breadcrumb": breadcrumbDemo,
   "desktop-nav": desktopNavDemo,
   "mobile-nav": mobileNavDemo,
+  "page-header": pageHeaderDemo,
   "pagination": paginationDemo,
+  "sidebar": sidebarDemo,
   "tabs": tabsDemo,
   "accordion": accordionDemo,
+  "activity-feed": activityFeedDemo,
   "avatar": avatarDemo,
   "badge": badgeDemo,
   "card": cardDemo,
@@ -306,6 +325,7 @@ export const demoMap: Record<string, React.ComponentType> = {
   "kbd": kbdDemo,
   "scroll-area": scrollAreaDemo,
   "separator": separatorDemo,
+  "stat-card": statCardDemo,
   "table": tableDemo,
   "alert": alertDemo,
   "empty-state": emptyStateDemo,
@@ -361,9 +381,12 @@ export const exampleMap: Record<string, React.ComponentType> = {
   "desktop-nav-submenu": desktopNavdesktopNavSubmenuExample,
   "desktop-nav-header": desktopNavdesktopNavHeaderExample,
   "mobile-nav-large": mobileNavmobileNavLargeExample,
+  "page-header-compact": pageHeaderpageHeaderCompactExample,
+  "sidebar-collapsed": sidebarsidebarCollapsedExample,
   "tabs-settings": tabstabsSettingsExample,
   "accordion-multiple": accordionaccordionMultipleExample,
   "accordion-separated": accordionaccordionSeparatedExample,
+  "activity-feed-compact": activityFeedactivityFeedCompactExample,
   "avatar-sizes": avataravatarSizesExample,
   "card-profile": cardcardProfileExample,
   "card-elevation": cardcardElevationExample,
@@ -374,6 +397,7 @@ export const exampleMap: Record<string, React.ComponentType> = {
   "data-table-async": dataTabledataTableAsyncExample,
   "data-table-virtualized": dataTabledataTableVirtualizedExample,
   "scroll-area-hidden-scrollbar": scrollAreascrollAreaHiddenScrollbarExample,
+  "stat-card-visual": statCardstatCardVisualExample,
   "meter-thresholds": metermeterThresholdsExample,
   "meter-sizes": metermeterSizesExample,
   "progress-indeterminate": progressprogressIndeterminateExample,

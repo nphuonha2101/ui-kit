@@ -47,6 +47,31 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Additional classes for the root element."
     }
   ],
+  "activity-feed": [
+    {
+      "name": "items",
+      "type": "ActivityFeedItem[]",
+      "description": "Events in display order."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Row density."
+    },
+    {
+      "name": "showLine",
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the connector line between markers."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "\"Activity feed\"",
+      "description": "Accessible name for the event list."
+    }
+  ],
   "alert": [
     {
       "name": "variant",
@@ -120,7 +145,7 @@ export const propsMap: Record<string, ComponentProp[]> = {
     },
     {
       "name": "tone",
-      "type": "\"danger\" | \"default\"",
+      "type": "\"default\" | \"danger\"",
       "default": "\"danger\"",
       "description": "Colors the icon well and confirm button."
     },
@@ -154,7 +179,7 @@ export const propsMap: Record<string, ComponentProp[]> = {
     },
     {
       "name": "size",
-      "type": "\"default\" | \"sm\" | \"lg\" | \"xl\"",
+      "type": "\"sm\" | \"default\" | \"lg\" | \"xl\"",
       "default": "\"default\"",
       "description": "Control the avatar diameter."
     },
@@ -1366,7 +1391,7 @@ export const propsMap: Record<string, ComponentProp[]> = {
     },
     {
       "name": "size",
-      "type": "\"default\" | \"sm\"",
+      "type": "\"sm\" | \"default\"",
       "default": "\"default\"",
       "description": "Compact spacing for nested panels."
     }
@@ -1590,7 +1615,7 @@ export const propsMap: Record<string, ComponentProp[]> = {
   "kbd": [
     {
       "name": "size",
-      "type": "\"default\" | \"sm\"",
+      "type": "\"sm\" | \"default\"",
       "default": "\"default\"",
       "description": "Key cap height and type scale."
     }
@@ -1703,7 +1728,7 @@ export const propsMap: Record<string, ComponentProp[]> = {
     },
     {
       "name": "size",
-      "type": "\"default\" | \"sm\" | \"lg\"",
+      "type": "\"sm\" | \"default\" | \"lg\"",
       "default": "\"default\"",
       "description": "Track height."
     },
@@ -1951,6 +1976,39 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Slot size."
     }
   ],
+  "page-header": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "description": "Title slot, rendered as the page h1."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "description": "Supporting copy under the title."
+    },
+    {
+      "name": "breadcrumb",
+      "type": "ReactNode",
+      "description": "Breadcrumb or back link above the title."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "description": "Primary and secondary actions, aligned with the title on wide screens."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"compact\"",
+      "default": "\"default\"",
+      "description": "Heading scale. Use \"compact\" inside settings panels and nested routes."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "description": "Extra content below the title row, such as tabs or filters."
+    }
+  ],
   "pagination": [
     {
       "name": "page",
@@ -2113,7 +2171,7 @@ export const propsMap: Record<string, ComponentProp[]> = {
     },
     {
       "name": "size",
-      "type": "\"default\" | \"sm\" | \"lg\"",
+      "type": "\"sm\" | \"default\" | \"lg\"",
       "default": "\"default\"",
       "description": "Track height."
     },
@@ -2311,6 +2369,76 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Panel edge."
     }
   ],
+  "sidebar": [
+    {
+      "name": "groups",
+      "type": "SidebarGroup[]",
+      "description": "Labeled navigation groups, rendered top to bottom. Items can nest."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Controlled active value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": "Uncontrolled initial active value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called when a leaf item is selected. Links keep their normal navigation."
+    },
+    {
+      "name": "brand",
+      "type": "ReactNode",
+      "description": "Brand or workspace mark shown above the navigation."
+    },
+    {
+      "name": "brandCollapsed",
+      "type": "ReactNode",
+      "description": "Compact mark shown instead of brand while collapsed. Falls back to brand."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "description": "Account, workspace switcher or secondary actions pinned below the navigation."
+    },
+    {
+      "name": "footerCollapsed",
+      "type": "ReactNode",
+      "description": "Compact footer shown instead of footer while collapsed. Hidden by default in the rail."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "description": "Controlled collapsed rail state."
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "default": "false",
+      "description": "Uncontrolled initial collapsed state."
+    },
+    {
+      "name": "onCollapsedChange",
+      "type": "(collapsed: boolean) => void",
+      "description": "Called when the rail is collapsed or expanded."
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "default": "true",
+      "description": "Renders the built-in collapse toggle in the footer."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "\"Sidebar navigation\"",
+      "description": "Accessible name for the navigation landmark."
+    }
+  ],
   "skeleton": [
     {
       "name": "variant",
@@ -2418,6 +2546,44 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "className",
       "type": "string",
       "description": "Extra classes."
+    }
+  ],
+  "stat-card": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "description": "Small metric name above the value."
+    },
+    {
+      "name": "value",
+      "type": "ReactNode",
+      "description": "Formatted metric value."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "description": "Supporting line under the value, such as the comparison window."
+    },
+    {
+      "name": "icon",
+      "type": "IconComponent",
+      "description": "Optional leading metric icon, shown in a tinted well."
+    },
+    {
+      "name": "iconTone",
+      "type": "StatCardTone",
+      "default": "\"neutral\"",
+      "description": "Semantic tint for the icon well."
+    },
+    {
+      "name": "trend",
+      "type": "StatCardTrend",
+      "description": "Change pill with an arrow and optional context."
+    },
+    {
+      "name": "visual",
+      "type": "ReactNode",
+      "description": "Slot below the value, such as a sparkline, mini bars or a Meter."
     }
   ],
   "switch": [

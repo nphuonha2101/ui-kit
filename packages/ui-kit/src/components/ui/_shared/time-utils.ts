@@ -45,6 +45,24 @@ export function roundMinuteToStep(minute: number, step: number) {
   return Math.max(0, Math.round(minute / step) * step);
 }
 
+/** Resolve a 12/24-hour cycle from an explicit prop or the locale default. */
+export function resolveHourCycle(
+  locale?: Intl.LocalesArgument,
+  hourCycle?: 12 | 24,
+): 12 | 24 {
+  if (hourCycle === 12 || hourCycle === 24) return hourCycle;
+  try {
+    const resolved = new Intl.DateTimeFormat(locale, {
+      hour: "numeric",
+    }).resolvedOptions();
+    return resolved.hourCycle === "h11" || resolved.hourCycle === "h12"
+      ? 12
+      : 24;
+  } catch {
+    return 24;
+  }
+}
+
 export function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }

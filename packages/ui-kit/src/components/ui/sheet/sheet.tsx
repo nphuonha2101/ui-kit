@@ -67,7 +67,8 @@ export function Sheet({
           aria-label={ariaLabel}
           className={cn(
             "surface-curved fixed z-50 flex flex-col gap-5 bg-popover p-6 text-popover-foreground shadow-[var(--shadow-overlay)] outline-none",
-            "transition-transform duration-[var(--duration-ui-slow)] ease-[var(--ease-out-ui)]",
+            "transition-[opacity,transform] duration-[var(--duration-ui-slow)] ease-[var(--ease-out-ui)]",
+            "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
             sideStyles[side],
             className,
           )}

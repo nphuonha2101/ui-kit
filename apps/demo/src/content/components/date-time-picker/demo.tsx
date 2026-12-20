@@ -102,6 +102,32 @@ function DateTimePickerActionsDemo() {
   );
 }
 
+function DateTimePickerDialDemo() {
+  const [value, setValue] = React.useState<Date | null>(
+    new Date(2026, 0, 15, 14, 30),
+  );
+
+  return (
+    <div className="mx-auto w-full max-w-xs">
+      <DateTimePicker
+        label="Reminder"
+        description="Drag the clock hands or type the time."
+        locale="en-US"
+        hourCycle={12}
+        defaultMonth={JANUARY_2026}
+        value={value}
+        onValueChange={setValue}
+        timePicker="dial"
+        clearable
+        showNow
+      />
+      <p className="mt-2 text-xs text-muted-foreground">
+        {value ? fullDate.format(value) : "No reminder."}
+      </p>
+    </div>
+  );
+}
+
 function DateTimePickerStatesDemo() {
   return (
     <div className="mx-auto flex w-full max-w-xs flex-col gap-4">
@@ -125,5 +151,6 @@ export const examples = {
   "date-time-picker-range": DateTimePickerRangeDemo,
   "date-time-picker-constraints": DateTimePickerConstraintsDemo,
   "date-time-picker-actions": DateTimePickerActionsDemo,
+  "date-time-picker-dial": DateTimePickerDialDemo,
   "date-time-picker-states": DateTimePickerStatesDemo,
 };

@@ -64,9 +64,15 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
         )}
         {...props}
       >
-        <CheckboxPrimitive.Indicator className="flex items-center justify-center text-current data-[unchecked]:hidden">
-          <CheckIcon size={13} className="in-data-[indeterminate]:hidden" />
-          <MinusIcon size={13} className="hidden in-data-[indeterminate]:block" />
+        <CheckboxPrimitive.Indicator className="grid place-items-center text-current transition-[scale,opacity] duration-[var(--duration-ui)] ease-[var(--ease-out-ui)] data-[starting-style]:scale-75 data-[starting-style]:opacity-0 data-[ending-style]:scale-75 data-[ending-style]:opacity-0">
+          <CheckIcon
+            size={13}
+            className="col-start-1 row-start-1 transition-[scale,opacity] duration-[var(--duration-ui)] ease-[var(--ease-out-ui)] in-data-[indeterminate]:scale-75 in-data-[indeterminate]:opacity-0"
+          />
+          <MinusIcon
+            size={13}
+            className="col-start-1 row-start-1 scale-75 opacity-0 transition-[scale,opacity] duration-[var(--duration-ui)] ease-[var(--ease-out-ui)] in-data-[indeterminate]:scale-100 in-data-[indeterminate]:opacity-100"
+          />
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
     );

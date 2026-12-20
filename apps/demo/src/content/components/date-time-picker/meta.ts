@@ -23,6 +23,11 @@ export const meta: ComponentMeta = {
       "demoKey": "date-time-picker-actions"
     },
     {
+      "title": "Dial time picker",
+      "description": "Set timePicker=\"dial\" to drag the clock hands, with the segmented TimeField kept as a typing fallback.",
+      "demoKey": "date-time-picker-dial"
+    },
+    {
       "title": "States",
       "description": "Disabled and invalid states share the same field styling as DatePicker.",
       "demoKey": "date-time-picker-states"

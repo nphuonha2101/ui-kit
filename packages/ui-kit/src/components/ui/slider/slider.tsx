@@ -167,7 +167,7 @@ export function Slider<Value extends SliderValue = number>({
               aria-describedby={describedBy}
               aria-invalid={invalid || undefined}
               inputRef={syncInputInvalid}
-              className="surface-curved-pill block h-5 w-7 rounded-pill bg-card shadow-[var(--shadow-raised)] ring-1 ring-border/60 outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="surface-curved-pill block h-5 w-7 rounded-pill bg-card shadow-[var(--shadow-raised)] ring-1 ring-border/60 outline-none transition-[scale,transform,box-shadow] duration-[var(--duration-ui)] ease-[var(--ease-out-ui)] motion-safe:data-[dragging]:scale-105 focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             />
           ))}
         </SliderPrimitive.Control>

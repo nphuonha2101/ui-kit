@@ -29,7 +29,7 @@ export interface ReleaseMigration {
 export const releases: ReleaseMigration[] = [
   {
     version: "0.16.0",
-    date: "2026-12-14",
+    date: "2026-12-20",
     breaking: false,
     summary:
       "Minor release: dashboard primitives land as first-party components. Sidebar adds grouped navigation, nested submenus and a collapsed rail, PageHeader and StatCard cover page titles and KPIs, and ActivityFeed renders recent events. Existing imports, props and CSS entry points keep working.",

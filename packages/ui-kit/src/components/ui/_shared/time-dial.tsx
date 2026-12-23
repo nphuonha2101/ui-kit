@@ -30,6 +30,37 @@ import {
   type TimeDialPeriod,
 } from "./time-dial-utils";
 
+export interface TimeDialLabels {
+  /** Fallback accessible name for the dial group.
+   * @default "Time dial"
+   */
+  label?: string;
+  /** Accessible label for the hour mode toggle.
+   * @default "Edit hour"
+   */
+  editHour?: string;
+  /** Accessible label for the minute mode toggle.
+   * @default "Edit minute"
+   */
+  editMinute?: string;
+  /** Accessible label for the AM/PM group.
+   * @default "AM/PM"
+   */
+  amPm?: string;
+  /** Spoken mode name while editing hours.
+   * @default "hour mode"
+   */
+  hourMode?: string;
+  /** Spoken mode name while editing minutes.
+   * @default "minute mode"
+   */
+  minuteMode?: string;
+  /** Keyboard instruction appended to the dial's accessible name.
+   * @default "Use arrow keys to adjust."
+   */
+  keyboardHint?: string;
+}
+
 export interface TimeDialProps {
   /** Controlled value in 24-hour "HH:mm" form. */
   value: string | null;
@@ -37,7 +68,7 @@ export interface TimeDialProps {
   onValueChange: (value: string) => void;
   /** Display cycle. Defaults to the locale's preferred cycle. */
   hourCycle?: 12 | 24;
-  /** Locale used for AM/PM labels. */
+  /** Locale used for AM/PM labels and digits. */
   locale?: Intl.LocalesArgument;
   /** Minute increment used for snapping and keyboard steps. */
   step?: number;
@@ -48,11 +79,28 @@ export interface TimeDialProps {
   /** Disables pointer and keyboard interaction. */
   disabled?: boolean;
   className?: string;
+  /** Localized labels for modes, controls and keyboard hint. */
+  labels?: TimeDialLabels;
   /** Accessible name for the dial group. */
   "aria-label"?: string;
 }
 
-const pad = (value: number) => String(value).padStart(2, "0");
+function createNumberFormatter(
+  locale: Intl.LocalesArgument | undefined,
+  minimumIntegerDigits: number,
+) {
+  try {
+    return new Intl.NumberFormat(locale, {
+      minimumIntegerDigits,
+      useGrouping: false,
+    });
+  } catch {
+    return new Intl.NumberFormat("en-US", {
+      minimumIntegerDigits,
+      useGrouping: false,
+    });
+  }
+}
 
 export function TimeDial({
   value,
@@ -64,10 +112,15 @@ export function TimeDial({
   max,
   disabled = false,
   className,
-  "aria-label": ariaLabel = "Time dial",
+  labels,
+  "aria-label": ariaLabel,
 }: TimeDialProps) {
   const cycle = resolveHourCycle(locale, hourCycle);
   const safeStep = normalizeStep(step);
+  const paddedNumber = createNumberFormatter(locale, 2);
+  const plainNumber = createNumberFormatter(locale, 1);
+  const pad = (input: number) => paddedNumber.format(input);
+  const plain = (input: number) => plainNumber.format(input);
   const parsedValue = parseTime(value);
   const parts: TimeParts = parsedValue ?? { hour: 0, minute: 0 };
   const partsRef = React.useRef(parts);
@@ -196,13 +249,19 @@ export function TimeDial({
   const period = periodOfHour(parts.hour);
   const amLabel = getDayPeriodLabel(locale, "am");
   const pmLabel = getDayPeriodLabel(locale, "pm");
-  const displayValue = formatTime(parts.hour, parts.minute);
+  const displayValue = `${pad(parts.hour)}:${pad(parts.minute)}`;
   const activePoint =
     mode === "hour"
       ? hourDialPoint(parts.hour, cycle)
       : minuteDialPoint(parts.minute);
   const activeLabel =
     mode === "hour" ? pad(displayHour) : pad(parts.minute);
+  const resolvedAriaLabel = ariaLabel ?? labels?.label ?? "Time dial";
+  const modeLabel =
+    mode === "hour"
+      ? (labels?.hourMode ?? "hour mode")
+      : (labels?.minuteMode ?? "minute mode");
+  const keyboardHint = labels?.keyboardHint ?? "Use arrow keys to adjust.";
 
   const hourLabels =
     cycle === 24
@@ -212,7 +271,7 @@ export function TimeDial({
         ]).flat()
       : Array.from({ length: 12 }, (_, index) => {
           const display = index === 0 ? 12 : index;
-          return { label: String(display), radius: 88, angle: index * 30 };
+          return { label: plain(display), radius: 88, angle: index * 30 };
         });
 
   const minuteLabels = Array.from({ length: 12 }, (_, index) => {
@@ -236,14 +295,14 @@ export function TimeDial({
     };
   });
 
-  const labels = mode === "hour" ? hourLabels : minuteLabels;
+  const dialMarkers = mode === "hour" ? hourLabels : minuteLabels;
 
   return (
     <div
       ref={rootRef}
       role="group"
       tabIndex={disabled ? -1 : 0}
-      aria-label={`${ariaLabel}, ${mode === "hour" ? "hour" : "minute"} mode, ${displayValue}. Use arrow keys to adjust.`}
+      aria-label={`${resolvedAriaLabel}, ${modeLabel}, ${displayValue}. ${keyboardHint}`}
       aria-disabled={disabled || undefined}
       onKeyDown={handleKeyDown}
       className={cn(
@@ -283,7 +342,7 @@ export function TimeDial({
             strokeLinecap="round"
           />
         ))}
-        {labels.map((item) => {
+        {dialMarkers.map((item) => {
           const point = {
             x: DIAL_CENTER + Math.sin((item.angle * Math.PI) / 180) * item.radius,
             y: DIAL_CENTER - Math.cos((item.angle * Math.PI) / 180) * item.radius,
@@ -340,7 +399,7 @@ export function TimeDial({
           <button
             type="button"
             disabled={disabled}
-            aria-label="Edit hour"
+            aria-label={labels?.editHour ?? "Edit hour"}
             aria-pressed={mode === "hour"}
             onClick={() => setMode("hour")}
             className={cn(
@@ -358,7 +417,7 @@ export function TimeDial({
           <button
             type="button"
             disabled={disabled}
-            aria-label="Edit minute"
+            aria-label={labels?.editMinute ?? "Edit minute"}
             aria-pressed={mode === "minute"}
             onClick={() => setMode("minute")}
             className={cn(
@@ -375,7 +434,7 @@ export function TimeDial({
         {cycle === 12 ? (
           <div
             role="group"
-            aria-label="AM/PM"
+            aria-label={labels?.amPm ?? "AM/PM"}
             className="pointer-events-auto flex items-center gap-0.5 rounded-pill bg-surface p-0.5"
           >
             {(

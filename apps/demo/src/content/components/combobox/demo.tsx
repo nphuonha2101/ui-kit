@@ -52,8 +52,34 @@ function ComboboxEmptyDemo() {
   );
 }
 
+const vietnamesePlaces = [
+  { value: "hanoi", label: "Hà Nội", description: "Thủ đô" },
+  { value: "danang", label: "Đà Nẵng", description: "Thành phố biển miền Trung" },
+  { value: "hue", label: "Huế", description: "Cố đô" },
+  { value: "dalat", label: "Đà Lạt", description: "Thành phố ngàn hoa" },
+  {
+    value: "hcmc",
+    label: "Thành phố Hồ Chí Minh",
+    description: "Đô thị lớn nhất",
+  },
+];
+
+function ComboboxVietnameseDemo() {
+  return (
+    <div className="mx-auto w-full max-w-sm">
+      <Field
+        label="Điểm đến"
+        description='Thử gõ "da nang" hoặc "thanh pho" không dấu.'
+      >
+        <Combobox placeholder="Tìm thành phố…" options={vietnamesePlaces} />
+      </Field>
+    </div>
+  );
+}
+
 export const demo = ComboboxDemo;
 export const examples = {
   "combobox-multiple": ComboboxMultipleDemo,
   "combobox-empty": ComboboxEmptyDemo,
+  "combobox-vietnamese": ComboboxVietnameseDemo,
 };

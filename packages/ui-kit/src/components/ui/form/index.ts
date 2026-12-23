@@ -1,1 +1,6 @@
-export { Form, FormField, type FormFieldProps } from "./form";
+export {
+  Form,
+  FormField,
+  type FormFieldLabels,
+  type FormFieldProps,
+} from "./form";

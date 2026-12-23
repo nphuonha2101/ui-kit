@@ -6,11 +6,37 @@ import { PickerTrigger } from "../_shared/picker-trigger";
 import { Button } from "../button";
 import {
   Calendar,
+  type CalendarLabels,
   type CalendarRange,
   type CalendarWeekStartsOn,
 } from "../calendar";
 import { Label } from "../label";
 import { Popover } from "../popover";
+
+export interface DatePickerLabels {
+  /** Visible label for the Today shortcut button.
+   * @default "Today"
+   */
+  today?: React.ReactNode;
+  /** Visible label for the Clear action button.
+   * @default "Clear"
+   */
+  clear?: React.ReactNode;
+  /** Screen-reader text marking a required field.
+   * @default "Required"
+   */
+  required?: string;
+  /** Accessible name for the popup in single mode.
+   * @default "Choose a date"
+   */
+  chooseDate?: string;
+  /** Accessible name for the popup in range mode.
+   * @default "Choose a date range"
+   */
+  chooseDateRange?: string;
+  /** Labels passed through to the embedded Calendar. */
+  calendar?: CalendarLabels;
+}
 
 interface DatePickerBaseProps {
   /** Initial month shown in the popup. */
@@ -59,6 +85,8 @@ interface DatePickerBaseProps {
    * mode and "Pick a date range" in range mode.
    */
   placeholder?: React.ReactNode;
+  /** Localized labels for the popup actions, required marker and calendar. */
+  labels?: DatePickerLabels;
   className?: string;
   popoverClassName?: string;
   side?: "top" | "bottom" | "left" | "right";
@@ -147,6 +175,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       description,
       error,
       placeholder,
+      labels,
       className,
       popoverClassName,
       side = "bottom",
@@ -248,7 +277,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                 setOpen(false);
               }}
             >
-              Today
+              {labels?.today ?? "Today"}
             </Button>
           ) : (
             <span />
@@ -263,7 +292,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                 setOpen(false);
               }}
             >
-              Clear
+              {labels?.clear ?? "Clear"}
             </Button>
           ) : null}
         </div>
@@ -278,6 +307,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       max,
       disabled: dateDisabled,
       footer,
+      labels: labels?.calendar,
     };
 
     return (
@@ -313,7 +343,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
         ) : null}
         {requiredId ? (
           <span id={requiredId} className="sr-only">
-            Required
+            {labels?.required ?? "Required"}
           </span>
         ) : null}
 
@@ -326,8 +356,8 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             typeof label === "string"
               ? label
               : isRange
-                ? "Choose a date range"
-                : "Choose a date"
+                ? (labels?.chooseDateRange ?? "Choose a date range")
+                : (labels?.chooseDate ?? "Choose a date")
           }
           className={cn("w-auto p-2.5", popoverClassName)}
           trigger={

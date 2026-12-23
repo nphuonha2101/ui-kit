@@ -1,1 +1,5 @@
-export { Pagination, type PaginationProps } from "./pagination";
+export {
+  Pagination,
+  type PaginationLabels,
+  type PaginationProps,
+} from "./pagination";

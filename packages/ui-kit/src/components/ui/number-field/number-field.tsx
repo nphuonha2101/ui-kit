@@ -6,6 +6,17 @@ import { cn, hasErrorContent } from "../../../lib/utils";
 import { useKitIcon } from "../_shared/icon-provider";
 import { Label } from "../label";
 
+export interface NumberFieldLabels {
+  /** Accessible label for the decrement button.
+   * @default "Decrease value"
+   */
+  decrease?: string;
+  /** Accessible label for the increment button.
+   * @default "Increase value"
+   */
+  increase?: string;
+}
+
 export interface NumberFieldProps {
   /** Controlled numeric value. */
   value?: number | null;
@@ -43,6 +54,8 @@ export interface NumberFieldProps {
   placeholder?: string;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
   className?: string;
+  /** Localized labels for the step buttons. */
+  labels?: NumberFieldLabels;
   "aria-label"?: string;
   "aria-describedby"?: string;
   "aria-invalid"?: boolean;
@@ -72,6 +85,7 @@ export const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
       placeholder,
       onBlur,
       className,
+      labels,
       "aria-label": ariaLabel,
       "aria-describedby": ariaDescribedBy,
       "aria-invalid": ariaInvalid,
@@ -116,7 +130,7 @@ export const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
         )}
       >
         <NumberFieldPrimitive.Decrement
-          aria-label="Decrease value"
+          aria-label={labels?.decrease ?? "Decrease value"}
           className="flex size-7 shrink-0 items-center justify-center rounded-xs text-muted-foreground outline-none transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-40"
         >
           <MinusIcon size={14} />
@@ -134,7 +148,7 @@ export const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
           className="min-w-0 flex-1 bg-transparent text-center text-sm tabular-nums text-field-foreground outline-none placeholder:text-muted-foreground/70"
         />
         <NumberFieldPrimitive.Increment
-          aria-label="Increase value"
+          aria-label={labels?.increase ?? "Increase value"}
           className="flex size-7 shrink-0 items-center justify-center rounded-xs text-muted-foreground outline-none transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-40"
         >
           <PlusIcon size={14} />

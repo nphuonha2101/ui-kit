@@ -26,6 +26,12 @@ export interface ToasterProps {
   closeButton?: boolean;
   /** Custom status and close icons from any icon pack. */
   icons?: ToasterIcons;
+  /** Accessible label for the toast region; a hotkey hint may be appended. */
+  containerAriaLabel?: string;
+  /** Overrides the full accessible label for the toast region. */
+  customAriaLabel?: string;
+  /** Accessible label for each toast close button. */
+  closeButtonAriaLabel?: string;
 }
 
 const statusIconTone: Record<"success" | "info" | "warning" | "error" | "loading", string> = {
@@ -42,6 +48,9 @@ export function Toaster({
   richColors = false,
   closeButton = true,
   icons,
+  containerAriaLabel,
+  customAriaLabel,
+  closeButtonAriaLabel,
 }: ToasterProps) {
   const CloseIcon = useKitIcon("close");
 
@@ -54,8 +63,11 @@ export function Toaster({
       theme={theme}
       richColors={richColors}
       closeButton={closeButton}
+      containerAriaLabel={containerAriaLabel}
+      customAriaLabel={customAriaLabel}
       icons={{ close: <CloseIcon size={14} />, ...icons }}
       toastOptions={{
+        closeButtonAriaLabel,
         classNames: {
           toast: cn(
             // Sonner ships unlayered CSS, so kit utilities need `!` to win.

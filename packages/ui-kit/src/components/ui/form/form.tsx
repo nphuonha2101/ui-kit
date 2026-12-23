@@ -14,6 +14,13 @@ import {
 import { cn } from "../../../lib/utils";
 import { Label } from "../label";
 
+export interface FormFieldLabels {
+  /** Fallback error text when validation fails without a message.
+   * @default "Invalid value"
+   */
+  invalid?: string;
+}
+
 /** Context provider for react-hook-form. */
 export const Form = FormProvider;
 
@@ -28,6 +35,8 @@ export interface FormFieldProps<
   description?: React.ReactNode;
   required?: boolean;
   className?: string;
+  /** Localized labels for fallback validation messages. */
+  labels?: FormFieldLabels;
   render: (args: {
     field: ControllerRenderProps<TFieldValues, TName>;
     fieldState: ControllerFieldState;
@@ -45,6 +54,7 @@ export function FormField<
   description,
   required,
   className,
+  labels,
   render,
 }: FormFieldProps<TFieldValues, TName>) {
   const autoId = React.useId();
@@ -56,7 +66,8 @@ export function FormField<
       rules={rules}
       render={({ field, fieldState }) => {
         const error =
-          fieldState.error?.message ?? (fieldState.error ? "Invalid value" : undefined);
+          fieldState.error?.message ??
+          (fieldState.error ? (labels?.invalid ?? "Invalid value") : undefined);
         const controlId = `${autoId}-${String(name)}`;
         const labelId = `${controlId}-label`;
         const descriptionId = description ? `${controlId}-description` : undefined;

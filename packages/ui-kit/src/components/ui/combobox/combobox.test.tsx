@@ -40,6 +40,75 @@ describe("Combobox", () => {
     expect(input).toHaveValue("Vite");
   });
 
+  it("matches accent-insensitive multi-token queries across label, description and value", async () => {
+    const user = userEvent.setup();
+    render(
+      <Combobox
+        aria-label="Teammate"
+        options={[
+          {
+            value: "nguyen",
+            label: "Nguyễn Văn An",
+            description: "Kỹ sư phần mềm",
+          },
+          { value: "tran", label: "Trần Thị Bích", description: "Thiết kế" },
+          { value: "danang", label: "Đà Nẵng" },
+        ]}
+      />,
+    );
+
+    const input = screen.getByRole("combobox", { name: "Teammate" });
+    await user.click(input);
+    await user.type(input, "nguyen van");
+
+    expect(
+      await screen.findByRole("option", { name: /Nguyễn Văn An/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("option", { name: /Trần Thị Bích/ }),
+    ).not.toBeInTheDocument();
+
+    await user.clear(input);
+    await user.type(input, "ky su");
+    expect(
+      await screen.findByRole("option", { name: /Nguyễn Văn An/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("option", { name: /Trần Thị Bích/ }),
+    ).not.toBeInTheDocument();
+
+    await user.clear(input);
+    await user.type(input, "da nang");
+    expect(
+      await screen.findByRole("option", { name: /Đà Nẵng/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("lets a custom filter override the default matcher", async () => {
+    const user = userEvent.setup();
+    const filter = vi.fn((option: { value: string }) => option.value === "vite");
+    render(
+      <Combobox
+        aria-label="Framework"
+        options={options}
+        filter={filter}
+      />,
+    );
+
+    const input = screen.getByRole("combobox", { name: "Framework" });
+    await user.click(input);
+    await user.type(input, "no-match");
+
+    expect(await screen.findByRole("option", { name: "Vite" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("option", { name: "Next.js" }),
+    ).not.toBeInTheDocument();
+    expect(filter).toHaveBeenCalledWith(
+      expect.objectContaining({ value: "vite" }),
+      "no-match",
+    );
+  });
+
   it("keeps a controlled single value in sync", () => {
     render(
       <Combobox

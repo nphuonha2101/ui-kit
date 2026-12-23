@@ -7,6 +7,13 @@ import { IconButton } from "../icon-button";
 import { useKitIcon } from "../_shared/icon-provider";
 import { kitScope } from "../_shared/scope";
 
+export interface DialogLabels {
+  /** Accessible label for the built-in close button.
+   * @default "Close"
+   */
+  close?: string;
+}
+
 export interface DialogProps {
   /** Controlled open state. */
   open?: boolean;
@@ -26,6 +33,8 @@ export interface DialogProps {
   className?: string;
   /** Shows the close icon button. */
   showClose?: boolean;
+  /** Localized labels for built-in controls. */
+  labels?: DialogLabels;
   "aria-label"?: string;
 }
 
@@ -40,6 +49,7 @@ export function Dialog({
   footer,
   className,
   showClose = true,
+  labels,
   "aria-label": ariaLabel,
 }: DialogProps) {
   const CloseIcon = useKitIcon("close");
@@ -67,7 +77,7 @@ export function Dialog({
               </div>
               {showClose ? (
                 <DialogPrimitive.Close
-                  render={<IconButton aria-label="Close" variant="ghost" size="icon-sm" className="-mr-2 -mt-2 shrink-0"><CloseIcon size={16} /></IconButton>}
+                  render={<IconButton aria-label={labels?.close ?? "Close"} variant="ghost" size="icon-sm" className="-mr-2 -mt-2 shrink-0"><CloseIcon size={16} /></IconButton>}
                 />
               ) : null}
             </div>

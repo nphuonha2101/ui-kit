@@ -126,6 +126,9 @@ const comboboxcomboboxMultipleExample = dynamic(() =>
 const comboboxcomboboxEmptyExample = dynamic(() =>
   import("./combobox/demo").then((module) => module.examples["combobox-empty"]),
 );
+const comboboxcomboboxVietnameseExample = dynamic(() =>
+  import("./combobox/demo").then((module) => module.examples["combobox-vietnamese"]),
+);
 const datePickerdatePickerRangeExample = dynamic(() =>
   import("./date-picker/demo").then((module) => module.examples["date-picker-range"]),
 );
@@ -360,6 +363,7 @@ export const exampleMap: Record<string, React.ComponentType> = {
   "color-picker-states": colorPickercolorPickerStatesExample,
   "combobox-multiple": comboboxcomboboxMultipleExample,
   "combobox-empty": comboboxcomboboxEmptyExample,
+  "combobox-vietnamese": comboboxcomboboxVietnameseExample,
   "date-picker-range": datePickerdatePickerRangeExample,
   "date-picker-clearable": datePickerdatePickerClearableExample,
   "date-picker-constraints": datePickerdatePickerConstraintsExample,

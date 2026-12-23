@@ -1,1 +1,1 @@
-export { Dialog, type DialogProps } from "./dialog";
+export { Dialog, type DialogLabels, type DialogProps } from "./dialog";

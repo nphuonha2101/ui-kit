@@ -4,6 +4,25 @@ import * as React from "react";
 import { cn } from "../../../lib/utils";
 import { useKitIcon } from "../_shared/icon-provider";
 
+export interface PaginationLabels {
+  /** Accessible label for the previous-page control.
+   * @default "Previous page"
+   */
+  previous?: string;
+  /** Accessible label for the next-page control.
+   * @default "Next page"
+   */
+  next?: string;
+  /** Accessible label for a numbered page button.
+   * @default (page) => `Page ${page}`
+   */
+  page?: (page: number) => string;
+  /** Screen-reader text appended to the active page.
+   * @default "(current)"
+   */
+  current?: string;
+}
+
 export interface PaginationProps {
   /** Controlled current page (1-based). */
   page?: number;
@@ -20,6 +39,8 @@ export interface PaginationProps {
   /** Render page controls as links instead of buttons. */
   getHref?: (page: number) => string;
   className?: string;
+  /** Localized labels for navigation controls and page announcements. */
+  labels?: PaginationLabels;
   "aria-label"?: string;
 }
 
@@ -58,6 +79,7 @@ export function Pagination({
   disabled = false,
   getHref,
   className,
+  labels,
   "aria-label": ariaLabel = "Pagination",
 }: PaginationProps) {
   const [uncontrolledPage, setUncontrolledPage] = React.useState(defaultPage);
@@ -94,7 +116,9 @@ export function Pagination({
     const content = (
       <>
         {label}
-        {active ? <span className="sr-only">(current)</span> : null}
+        {active ? (
+          <span className="sr-only">{labels?.current ?? "(current)"}</span>
+        ) : null}
       </>
     );
     const shared = {
@@ -149,7 +173,7 @@ export function Pagination({
     >
       <button
         type="button"
-        aria-label="Previous page"
+        aria-label={labels?.previous ?? "Previous page"}
         disabled={disabled || currentPage <= 1}
         onClick={() => changePage(currentPage - 1)}
         className={cn(itemClassName, "text-muted-foreground hover:bg-surface hover:text-foreground")}
@@ -160,7 +184,7 @@ export function Pagination({
       {entries.map((entry) =>
         typeof entry === "number" ? (
           renderItem(entry, entry, {
-            ariaLabel: `Page ${entry}`,
+            ariaLabel: (labels?.page ?? ((page) => `Page ${page}`))(entry),
           })
         ) : (
           <span
@@ -175,7 +199,7 @@ export function Pagination({
 
       <button
         type="button"
-        aria-label="Next page"
+        aria-label={labels?.next ?? "Next page"}
         disabled={disabled || currentPage >= pageCount}
         onClick={() => changePage(currentPage + 1)}
         className={cn(itemClassName, "text-muted-foreground hover:bg-surface hover:text-foreground")}

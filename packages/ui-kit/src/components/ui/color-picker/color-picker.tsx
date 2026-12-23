@@ -20,6 +20,51 @@ const DEFAULT_COLOR = "#0d9488";
 const HUE_GRADIENT =
   "linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)";
 
+export interface ColorPickerLabels {
+  /** Fallback popup accessible name when no string label is provided.
+   * @default "Choose a color"
+   */
+  chooseColor?: string;
+  /** Screen-reader text marking a required field.
+   * @default "Required"
+   */
+  required?: string;
+  /** Accessible label for the saturation/brightness slider.
+   * @default "Saturation and brightness"
+   */
+  saturationBrightness?: string;
+  /** Accessible value text for the saturation/brightness slider. */
+  saturationBrightnessValue?: (state: {
+    saturation: number;
+    brightness: number;
+    hex: string;
+  }) => string;
+  /** Accessible label for the hue slider.
+   * @default "Hue"
+   */
+  hue?: string;
+  /** Accessible value text for the hue slider. */
+  hueValue?: (degrees: number) => string;
+  /** Accessible label for the hex input.
+   * @default "Hex color"
+   */
+  hexColor?: string;
+  /** Placeholder for the hex input.
+   * @default "#0D9488"
+   */
+  hexPlaceholder?: string;
+  /** Accessible label for the eyedropper button.
+   * @default "Pick a color from the screen"
+   */
+  pickColorFromScreen?: string;
+  /** Visible label for the Clear button.
+   * @default "Clear"
+   */
+  clear?: React.ReactNode;
+  /** Accessible label for a preset swatch button. */
+  useSwatch?: (swatch: string) => string;
+}
+
 export interface ColorPickerProps {
   /** Controlled color as a hex string. */
   value?: string | null;
@@ -48,6 +93,8 @@ export interface ColorPickerProps {
   showEyeDropper?: boolean;
   /** Text shown when no color is selected. */
   placeholder?: React.ReactNode;
+  /** Localized labels for sliders, actions and accessible names. */
+  labels?: ColorPickerLabels;
   className?: string;
   popoverClassName?: string;
   side?: "top" | "bottom" | "left" | "right";
@@ -83,6 +130,7 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
       swatches,
       showEyeDropper = false,
       placeholder,
+      labels,
       className,
       popoverClassName,
       side = "bottom",
@@ -331,7 +379,7 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
         ) : null}
         {requiredId ? (
           <span id={requiredId} className="sr-only">
-            Required
+            {labels?.required ?? "Required"}
           </span>
         ) : null}
 
@@ -341,7 +389,9 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
           side={side}
           align={align}
           aria-label={
-            typeof label === "string" ? label : "Choose a color"
+            typeof label === "string"
+              ? label
+              : (labels?.chooseColor ?? "Choose a color")
           }
           className={cn("w-72 p-3", popoverClassName)}
           trigger={
@@ -376,13 +426,21 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
             <div
               role="slider"
               tabIndex={disabled ? -1 : 0}
-              aria-label="Saturation and brightness"
+              aria-label={
+                labels?.saturationBrightness ?? "Saturation and brightness"
+              }
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(hsv.s)}
-              aria-valuetext={`Saturation ${Math.round(
-                hsv.s,
-              )}%, brightness ${Math.round(hsv.v)}%, ${hsvToHex(hsv)}`}
+              aria-valuetext={(
+                labels?.saturationBrightnessValue ??
+                (({ saturation, brightness, hex }) =>
+                  `Saturation ${saturation}%, brightness ${brightness}%, ${hex}`)
+              )({
+                saturation: Math.round(hsv.s),
+                brightness: Math.round(hsv.v),
+                hex: hsvToHex(hsv),
+              })}
               aria-disabled={disabled || undefined}
               onPointerDown={(event) => {
                 if (disabled) return;
@@ -428,11 +486,13 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
             <div
               role="slider"
               tabIndex={disabled ? -1 : 0}
-              aria-label="Hue"
+              aria-label={labels?.hue ?? "Hue"}
               aria-valuemin={0}
               aria-valuemax={360}
               aria-valuenow={Math.round(hsv.h)}
-              aria-valuetext={`${Math.round(hsv.h)} degrees`}
+              aria-valuetext={(labels?.hueValue ?? ((degrees) => `${degrees} degrees`))(
+                Math.round(hsv.h),
+              )}
               aria-disabled={disabled || undefined}
               onPointerDown={(event) => {
                 if (disabled) return;
@@ -471,7 +531,7 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
 
             <div className="flex items-center gap-2">
               <Input
-                aria-label="Hex color"
+                aria-label={labels?.hexColor ?? "Hex color"}
                 value={hexDraft}
                 onChange={(event) => {
                   const next = event.target.value;
@@ -486,7 +546,7 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
                     handleHexBlur();
                   }
                 }}
-                placeholder="#0D9488"
+                placeholder={labels?.hexPlaceholder ?? "#0D9488"}
                 maxLength={7}
                 autoComplete="off"
                 spellCheck={false}
@@ -496,7 +556,10 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
               {showEyeDropper && hasEyeDropper ? (
                 <button
                   type="button"
-                  aria-label="Pick a color from the screen"
+                  aria-label={
+                    labels?.pickColorFromScreen ??
+                    "Pick a color from the screen"
+                  }
                   disabled={disabled}
                   onClick={() => {
                     void pickFromScreen();
@@ -512,7 +575,7 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
                   onClick={clear}
                   className="h-9 shrink-0 rounded-control px-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  Clear
+                  {labels?.clear ?? "Clear"}
                 </button>
               ) : null}
             </div>
@@ -525,7 +588,9 @@ export const ColorPicker = React.forwardRef<HTMLButtonElement, ColorPickerProps>
                     <button
                       key={swatch}
                       type="button"
-                      aria-label={`Use ${swatch}`}
+                      aria-label={(labels?.useSwatch ?? ((swatch) => `Use ${swatch}`))(
+                        swatch,
+                      )}
                       aria-pressed={active}
                       disabled={disabled}
                       onClick={() => applyHex(swatch)}

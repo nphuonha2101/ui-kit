@@ -1,1 +1,6 @@
-export { Tiptap, type TiptapProps, type TiptapClassNames } from "./tiptap";
+export {
+  Tiptap,
+  type TiptapClassNames,
+  type TiptapLabels,
+  type TiptapProps,
+} from "./tiptap";

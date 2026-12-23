@@ -13,16 +13,74 @@ import {
 } from "../_shared/time-utils";
 import { useKitIcon } from "../_shared/icon-provider";
 import { PickerTrigger } from "../_shared/picker-trigger";
-import { TimeDial } from "../_shared/time-dial";
+import { TimeDial, type TimeDialLabels } from "../_shared/time-dial";
 import { Button } from "../button";
 import {
   Calendar,
+  type CalendarLabels,
   type CalendarRange,
   type CalendarWeekStartsOn,
 } from "../calendar";
 import { Label } from "../label";
 import { Popover } from "../popover";
-import { TimeField } from "../time-field";
+import { TimeField, type TimeFieldLabels } from "../time-field";
+
+export interface DateTimePickerLabels {
+  /** Visible label for the Now shortcut button.
+   * @default "Now"
+   */
+  now?: React.ReactNode;
+  /** Visible label for the Clear action button.
+   * @default "Clear"
+   */
+  clear?: React.ReactNode;
+  /** Screen-reader text marking a required field.
+   * @default "Required"
+   */
+  required?: string;
+  /** Accessible name for the popup in single mode.
+   * @default "Choose a date and time"
+   */
+  chooseDateTime?: string;
+  /** Accessible name for the popup in range mode.
+   * @default "Choose a date and time range"
+   */
+  chooseDateTimeRange?: string;
+  /** Accessible name for the Start/End time selector in dial range mode.
+   * @default "Time to edit"
+   */
+  timeToEdit?: string;
+  /** Time field label in single mode.
+   * @default "Time"
+   */
+  time?: React.ReactNode;
+  /** Start endpoint label in range mode.
+   * @default "Start time"
+   */
+  startTime?: React.ReactNode;
+  /** End endpoint label in range mode.
+   * @default "End time"
+   */
+  endTime?: React.ReactNode;
+  /** Accessible name for the single-mode dial.
+   * @default "Time dial"
+   */
+  timeDial?: string;
+  /** Accessible name for the start dial in range mode.
+   * @default "Start time dial"
+   */
+  startTimeDial?: string;
+  /** Accessible name for the end dial in range mode.
+   * @default "End time dial"
+   */
+  endTimeDial?: string;
+  /** Labels passed through to the embedded Calendar. */
+  calendar?: CalendarLabels;
+  /** Labels passed through to the embedded TimeField. */
+  timeField?: TimeFieldLabels;
+  /** Labels passed through to the embedded TimeDial. */
+  dial?: TimeDialLabels;
+}
 
 export interface DateTimeRange {
   from: Date | null;
@@ -102,6 +160,8 @@ interface DateTimePickerBaseProps {
    * @default "Pick a date and time"
    */
   placeholder?: React.ReactNode;
+  /** Localized labels for popup actions, time fields, dial and calendar. */
+  labels?: DateTimePickerLabels;
   className?: string;
   popoverClassName?: string;
   side?: "top" | "bottom" | "left" | "right";
@@ -202,6 +262,7 @@ export const DateTimePicker = React.forwardRef<
     description,
     error,
     placeholder,
+    labels,
     className,
     popoverClassName,
     side = "bottom",
@@ -490,6 +551,16 @@ export const DateTimePicker = React.forwardRef<
   const dialTimeMax = activeTime === "to" ? toMax : fromMax;
   const dialTimeChange =
     activeTime === "to" ? handleToTimeChange : handleFromTimeChange;
+  const dialAriaLabel = isRange
+    ? activeTime === "to"
+      ? (labels?.endTimeDial ?? labels?.dial?.label ?? "End time dial")
+      : (labels?.startTimeDial ?? labels?.dial?.label ?? "Start time dial")
+    : (labels?.timeDial ?? labels?.dial?.label ?? "Time dial");
+  const activeTimeFieldLabel = isRange
+    ? activeTime === "to"
+      ? (labels?.endTime ?? "End time")
+      : (labels?.startTime ?? "Start time")
+    : (labels?.time ?? "Time");
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
@@ -522,7 +593,7 @@ export const DateTimePicker = React.forwardRef<
       ) : null}
       {requiredId ? (
         <span id={requiredId} className="sr-only">
-          Required
+          {labels?.required ?? "Required"}
         </span>
       ) : null}
 
@@ -535,8 +606,9 @@ export const DateTimePicker = React.forwardRef<
           typeof label === "string"
             ? label
             : isRange
-              ? "Choose a date and time range"
-              : "Choose a date and time"
+              ? (labels?.chooseDateTimeRange ??
+                "Choose a date and time range")
+              : (labels?.chooseDateTime ?? "Choose a date and time")
         }
         className={cn(
           "w-auto max-w-[calc(100vw-1rem)] max-h-[min(85vh,42rem)] overflow-y-auto p-2.5",
@@ -579,6 +651,7 @@ export const DateTimePicker = React.forwardRef<
               disabled={dateDisabled}
               value={calendarRangeValue}
               onValueChange={handleRangeDateChange}
+              labels={labels?.calendar}
             />
           ) : (
             <Calendar
@@ -592,6 +665,7 @@ export const DateTimePicker = React.forwardRef<
               disabled={dateDisabled}
               value={calendarSingleValue}
               onValueChange={handleSingleDateChange}
+              labels={labels?.calendar}
             />
           )}
 
@@ -612,7 +686,7 @@ export const DateTimePicker = React.forwardRef<
                 {isRange ? (
                   <div
                     role="group"
-                    aria-label="Time to edit"
+                    aria-label={labels?.timeToEdit ?? "Time to edit"}
                     className="surface-curved-soft relative inline-flex self-start rounded-pill bg-surface p-1"
                   >
                     {(["from", "to"] as const).map((endpoint) => (
@@ -628,7 +702,9 @@ export const DateTimePicker = React.forwardRef<
                             : "text-muted-foreground hover:text-foreground",
                         )}
                       >
-                        {endpoint === "from" ? "Start time" : "End time"}
+                        {endpoint === "from"
+                          ? (labels?.startTime ?? "Start time")
+                          : (labels?.endTime ?? "End time")}
                       </button>
                     ))}
                   </div>
@@ -643,22 +719,11 @@ export const DateTimePicker = React.forwardRef<
                   min={dialTimeMin}
                   max={dialTimeMax}
                   disabled={disabled}
-                  aria-label={
-                    isRange
-                      ? activeTime === "to"
-                        ? "End time dial"
-                        : "Start time dial"
-                      : "Time dial"
-                  }
+                  labels={labels?.dial}
+                  aria-label={dialAriaLabel}
                 />
                 <TimeField
-                  label={
-                    isRange
-                      ? activeTime === "to"
-                        ? "End time"
-                        : "Start time"
-                      : "Time"
-                  }
+                  label={activeTimeFieldLabel}
                   value={dialTimeValue}
                   onValueChange={dialTimeChange}
                   hourCycle={hourCycle}
@@ -666,12 +731,13 @@ export const DateTimePicker = React.forwardRef<
                   min={dialTimeMin}
                   max={dialTimeMax}
                   locale={locale}
+                  labels={labels?.timeField}
                 />
               </>
             ) : (
               <>
                 <TimeField
-                  label={isRange ? "Start time" : "Time"}
+                  label={isRange ? (labels?.startTime ?? "Start time") : (labels?.time ?? "Time")}
                   value={fromTime}
                   onValueChange={handleFromTimeChange}
                   hourCycle={hourCycle}
@@ -679,10 +745,11 @@ export const DateTimePicker = React.forwardRef<
                   min={isRange ? fromMin : singleMin}
                   max={isRange ? fromMax : singleMax}
                   locale={locale}
+                  labels={labels?.timeField}
                 />
                 {isRange ? (
                   <TimeField
-                    label="End time"
+                    label={labels?.endTime ?? "End time"}
                     value={toTime}
                     onValueChange={handleToTimeChange}
                     hourCycle={hourCycle}
@@ -690,6 +757,7 @@ export const DateTimePicker = React.forwardRef<
                     min={toMin}
                     max={toMax}
                     locale={locale}
+                    labels={labels?.timeField}
                   />
                 ) : null}
               </>
@@ -706,7 +774,7 @@ export const DateTimePicker = React.forwardRef<
                 variant="ghost"
                 onClick={handleNow}
               >
-                Now
+                {labels?.now ?? "Now"}
               </Button>
             ) : (
               <span />
@@ -718,7 +786,7 @@ export const DateTimePicker = React.forwardRef<
                 variant="ghost"
                 onClick={clear}
               >
-                Clear
+                {labels?.clear ?? "Clear"}
               </Button>
             ) : null}
           </div>

@@ -1,1 +1,5 @@
-export { OTPField, type OTPFieldProps } from "./otp-field";
+export {
+  OTPField,
+  type OTPFieldLabels,
+  type OTPFieldProps,
+} from "./otp-field";

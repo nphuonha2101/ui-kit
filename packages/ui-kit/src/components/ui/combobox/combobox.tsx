@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
+import { matchesSearchTokens } from "../../../lib/search";
 import { cn } from "../../../lib/utils";
 import { useKitIcon } from "../_shared/icon-provider";
 import { kitScope } from "../_shared/scope";
@@ -13,6 +14,19 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 
+export interface ComboboxLabels {
+  /** Accessible label for the options trigger button(s).
+   * @default "Show options"
+   */
+  showOptions?: string;
+  /** Accessible label for the clear selection button.
+   * @default "Clear selection"
+   */
+  clearSelection?: string;
+  /** Accessible label for a selected chip's remove button. */
+  remove?: (label: string) => string;
+}
+
 interface ComboboxBaseProps {
   /** Value/label entries with optional description and disabled state. */
   options: ComboboxOption[];
@@ -20,6 +34,14 @@ interface ComboboxBaseProps {
   placeholder?: string;
   /** Message shown when no option matches the query. */
   emptyMessage?: React.ReactNode;
+  /**
+   * Custom option filter. Receives the full option and current query.
+   * Defaults to case- and accent-insensitive token matching across the label,
+   * description and value, so typing "da nang" matches "Đà Nẵng".
+   */
+  filter?: (option: ComboboxOption, query: string) => boolean;
+  /** Localized labels for triggers, clear and chip remove controls. */
+  labels?: ComboboxLabels;
   /** Disables the input, trigger and option list. */
   disabled?: boolean;
   /**
@@ -75,6 +97,8 @@ export function Combobox({
   options,
   placeholder = "Search…",
   emptyMessage = "No results found.",
+  filter: filterProp,
+  labels,
   disabled,
   required,
   error,
@@ -110,6 +134,26 @@ export function Combobox({
       return typeof option?.label === "string" ? option.label : optionValue;
     },
     [optionMap],
+  );
+  const filterOption = React.useCallback(
+    (optionValue: string, query: string) => {
+      const option = optionMap.get(optionValue);
+      if (!option) return false;
+      if (filterProp) return filterProp(option, query);
+
+      const label =
+        typeof option.label === "string" || typeof option.label === "number"
+          ? String(option.label)
+          : null;
+      const description =
+        typeof option.description === "string" ||
+        typeof option.description === "number"
+          ? String(option.description)
+          : null;
+
+      return matchesSearchTokens(query, [label, description, option.value]);
+    },
+    [filterProp, optionMap],
   );
 
   const fieldClassName = cn(
@@ -155,7 +199,14 @@ export function Combobox({
                     {option?.label ?? selectedValue}
                   </span>
                   <ComboboxPrimitive.ChipRemove
-                    aria-label={`Remove ${typeof option?.label === "string" ? option.label : selectedValue}`}
+                    aria-label={
+                      (labels?.remove ??
+                        ((label) => `Remove ${label}`))(
+                        typeof option?.label === "string"
+                          ? option.label
+                          : selectedValue,
+                      )
+                    }
                     className="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     <CloseIcon size={10} />
@@ -168,7 +219,7 @@ export function Combobox({
       </ComboboxPrimitive.Value>
       {input}
       <ComboboxPrimitive.Trigger
-        aria-label="Show options"
+        aria-label={labels?.showOptions ?? "Show options"}
         className="absolute right-1.5 top-1.5 inline-flex size-7 items-center justify-center rounded-xs text-muted-foreground outline-none transition-colors hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 data-[disabled]:pointer-events-none data-[disabled]:opacity-45"
       >
         <ChevronDownIcon size={14} />
@@ -178,13 +229,13 @@ export function Combobox({
     <ComboboxPrimitive.InputGroup className={fieldClassName}>
       {input}
       <ComboboxPrimitive.Clear
-        aria-label="Clear selection"
+        aria-label={labels?.clearSelection ?? "Clear selection"}
         className="hidden shrink-0 items-center justify-center rounded-xs p-1 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 data-[visible]:inline-flex"
       >
         <CloseIcon size={14} />
       </ComboboxPrimitive.Clear>
       <ComboboxPrimitive.Trigger
-        aria-label="Show options"
+        aria-label={labels?.showOptions ?? "Show options"}
         className="mr-1.5 inline-flex size-7 shrink-0 items-center justify-center rounded-xs text-muted-foreground outline-none transition-colors hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 data-[disabled]:pointer-events-none data-[disabled]:opacity-45"
       >
         <ChevronDownIcon size={14} />
@@ -244,13 +295,7 @@ export function Combobox({
         items={optionValues}
         itemToStringLabel={optionLabel}
         itemToStringValue={(optionValue) => optionValue}
-        filter={(optionValue, query) => {
-          const label = optionLabel(optionValue);
-          return (
-            label.toLowerCase().includes(query.toLowerCase()) ||
-            optionValue.toLowerCase().includes(query.toLowerCase())
-          );
-        }}
+        filter={filterOption}
         value={value as string[] | undefined}
         defaultValue={defaultValue as string[] | undefined}
         onValueChange={(next) => onValueChange?.(next)}
@@ -272,13 +317,7 @@ export function Combobox({
       items={optionValues}
       itemToStringLabel={optionLabel}
       itemToStringValue={(optionValue) => optionValue}
-      filter={(optionValue, query) => {
-        const label = optionLabel(optionValue);
-        return (
-          label.toLowerCase().includes(query.toLowerCase()) ||
-          optionValue.toLowerCase().includes(query.toLowerCase())
-        );
-      }}
+      filter={filterOption}
       value={value as string | null | undefined}
       defaultValue={defaultValue as string | null | undefined}
       onValueChange={(next) => onValueChange?.(next)}

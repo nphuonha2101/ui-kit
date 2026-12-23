@@ -14,6 +14,21 @@ export interface CalendarRange {
 
 export type CalendarSize = "sm" | "default";
 
+export interface CalendarLabels {
+  /** Accessible label for the previous-month button.
+   * @default "Previous month"
+   */
+  previousMonth?: string;
+  /** Accessible label for the next-month button.
+   * @default "Next month"
+   */
+  nextMonth?: string;
+  /** Fallback accessible label for the calendar grid.
+   * @default "Calendar"
+   */
+  calendar?: string;
+}
+
 interface CalendarBaseProps {
   /** Controlled visible month. */
   month?: Date;
@@ -45,6 +60,8 @@ interface CalendarBaseProps {
   required?: boolean;
   /** Slot below the grid for actions or a selection summary. */
   footer?: React.ReactNode;
+  /** Localized labels for navigation and the grid name. */
+  labels?: CalendarLabels;
   className?: string;
   id?: string;
   /** Blur handler for react-hook-form. */
@@ -203,6 +220,7 @@ export function Calendar(props: CalendarProps) {
     error,
     required,
     footer,
+    labels,
     className,
     id,
     onBlur,
@@ -492,7 +510,7 @@ export function Calendar(props: CalendarProps) {
             type="button"
             variant="ghost"
             size="icon-sm"
-            aria-label="Previous month"
+            aria-label={labels?.previousMonth ?? "Previous month"}
             disabled={previousDisabled}
             onClick={() => showMonth(previousMonth)}
           >
@@ -509,7 +527,7 @@ export function Calendar(props: CalendarProps) {
             type="button"
             variant="ghost"
             size="icon-sm"
-            aria-label="Next month"
+            aria-label={labels?.nextMonth ?? "Next month"}
             disabled={nextDisabled}
             onClick={() => showMonth(nextMonth)}
           >
@@ -520,7 +538,11 @@ export function Calendar(props: CalendarProps) {
         <div
           id={calendarId}
           role="grid"
-          aria-label={labelledBy ? undefined : (ariaLabel ?? "Calendar")}
+          aria-label={
+            labelledBy
+              ? undefined
+              : (ariaLabel ?? labels?.calendar ?? "Calendar")
+          }
           aria-labelledby={labelledBy}
           aria-describedby={describedBy}
           aria-multiselectable={isRange || undefined}

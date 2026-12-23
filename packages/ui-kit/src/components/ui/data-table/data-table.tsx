@@ -9,7 +9,7 @@ import { Button } from "../button";
 import { Checkbox } from "../checkbox";
 import { EmptyState } from "../empty-state";
 import { Input } from "../input";
-import { Pagination } from "../pagination";
+import { Pagination, type PaginationLabels } from "../pagination";
 import { Popover } from "../popover";
 import { Skeleton } from "../skeleton";
 import {
@@ -45,6 +45,24 @@ export interface DataTableColumn<T> {
   headerClassName?: string;
   /** Extra classes for every body cell in this column. */
   cellClassName?: string;
+}
+
+export interface DataTableLabels {
+  /** Summary shown while loading.
+   * @default "Loading…"
+   */
+  loading?: React.ReactNode;
+  /** Format the result count in manual pagination mode. */
+  resultCount?: (count: number) => React.ReactNode;
+  /** Format the client-side count summary. */
+  filteredCount?: (state: {
+    total: number;
+    loaded: number;
+  }) => React.ReactNode;
+  /** Fallback accessible label for a row checkbox when getRowLabel is omitted. */
+  selectRow?: (rowId: string) => string;
+  /** Labels passed through to the embedded Pagination control. */
+  pagination?: PaginationLabels;
 }
 
 export interface DataTableProps<T>
@@ -161,6 +179,8 @@ export interface DataTableProps<T>
   estimateRowHeight?: number;
   /** Extra classes for the scroll container around the table. */
   containerClassName?: string;
+  /** Localized labels for count summaries, row checkboxes and pagination. */
+  labels?: DataTableLabels;
 }
 
 /** Ascending comparison with nullish values last. TanStack inverts for desc. */
@@ -228,6 +248,7 @@ export function DataTable<T>({
   estimateRowHeight = 48,
   className,
   containerClassName,
+  labels,
   ...props
 }: DataTableProps<T>) {
   const ChevronDownIcon = useKitIcon("chevronDown");
@@ -594,10 +615,16 @@ export function DataTable<T>({
             className="font-mono text-[11px] text-muted-foreground"
           >
             {loading
-              ? "Loading…"
+              ? (labels?.loading ?? "Loading…")
               : manualPagination
-                ? `${total} result${total === 1 ? "" : "s"}`
-                : `${total} of ${rows.length}`}
+                ? (
+                    labels?.resultCount ??
+                    ((count) => `${count} result${count === 1 ? "" : "s"}`)
+                  )(total)
+                : (
+                    labels?.filteredCount ??
+                    ((state) => `${state.total} of ${state.loaded}`)
+                  )({ total, loaded: rows.length })}
           </p>
           {columnMenu ? (
             <div className="ml-auto">
@@ -702,7 +729,11 @@ export function DataTable<T>({
                         <Checkbox
                           className="flex"
                           aria-label={
-                            getRowLabel?.(row.original, originalIndex.get(row.original) ?? 0) ??
+                            getRowLabel?.(
+                              row.original,
+                              originalIndex.get(row.original) ?? 0,
+                            ) ??
+                            labels?.selectRow?.(row.id) ??
                             `Select row ${row.id}`
                           }
                           checked={selected}
@@ -741,6 +772,7 @@ export function DataTable<T>({
           </p>
           <Pagination
             aria-label={paginationLabel}
+            labels={labels?.pagination}
             page={activePageIndex + 1}
             pageCount={pageCount}
             onPageChange={(next) => {

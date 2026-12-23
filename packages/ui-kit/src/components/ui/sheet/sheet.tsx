@@ -7,6 +7,13 @@ import { IconButton } from "../icon-button";
 import { useKitIcon } from "../_shared/icon-provider";
 import { kitScope } from "../_shared/scope";
 
+export interface SheetLabels {
+  /** Accessible label for the built-in close button.
+   * @default "Close"
+   */
+  close?: string;
+}
+
 export interface SheetProps {
   /** Controlled open state. */
   open?: boolean;
@@ -30,6 +37,8 @@ export interface SheetProps {
   side?: "right" | "left" | "bottom";
   className?: string;
   showClose?: boolean;
+  /** Localized labels for built-in controls. */
+  labels?: SheetLabels;
 }
 
 const sideStyles: Record<NonNullable<SheetProps["side"]>, string> = {
@@ -54,6 +63,7 @@ export function Sheet({
   side = "right",
   className,
   showClose = true,
+  labels,
   "aria-label": ariaLabel,
 }: SheetProps) {
   const CloseIcon = useKitIcon("close");
@@ -82,7 +92,7 @@ export function Sheet({
               </div>
               {showClose ? (
                 <DialogPrimitive.Close
-                  render={<IconButton aria-label="Close" variant="ghost" size="icon-sm" className="-mr-2 -mt-2 shrink-0"><CloseIcon size={16} /></IconButton>}
+                  render={<IconButton aria-label={labels?.close ?? "Close"} variant="ghost" size="icon-sm" className="-mr-2 -mt-2 shrink-0"><CloseIcon size={16} /></IconButton>}
                 />
               ) : null}
             </div>

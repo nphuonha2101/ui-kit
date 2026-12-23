@@ -36,6 +36,17 @@ export interface SidebarGroup {
   items: SidebarItem[];
 }
 
+export interface SidebarLabels {
+  /** Accessible label for the expand toggle in the collapsed rail.
+   * @default "Expand sidebar"
+   */
+  expand?: string;
+  /** Accessible label for the collapse toggle in the expanded sidebar.
+   * @default "Collapse sidebar"
+   */
+  collapse?: string;
+}
+
 /**
  * @docs aria-label Accessible name for the navigation landmark.
  */
@@ -65,6 +76,8 @@ export interface SidebarProps
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Renders the built-in collapse toggle in the footer. */
   collapsible?: boolean;
+  /** Localized labels for the collapse toggle. */
+  labels?: SidebarLabels;
 }
 
 const badgeClass =
@@ -152,6 +165,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
       defaultCollapsed = false,
       onCollapsedChange,
       collapsible = true,
+      labels,
       className,
       "aria-label": ariaLabel = "Sidebar navigation",
       ...props
@@ -590,7 +604,9 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
       </ul>
     );
 
-    const toggleLabel = isCollapsed ? "Expand sidebar" : "Collapse sidebar";
+    const toggleLabel = isCollapsed
+      ? (labels?.expand ?? "Expand sidebar")
+      : (labels?.collapse ?? "Collapse sidebar");
     const toggle = (
       <IconButton
         type="button"

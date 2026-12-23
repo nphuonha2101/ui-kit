@@ -35,78 +35,126 @@ export interface TiptapClassNames {
   editor?: string;
 }
 
+export interface TiptapLabels {
+  /** Accessible name for the formatting toolbar.
+   * @default "Formatting"
+   */
+  toolbar?: string;
+  /** Prompt shown when adding or editing a link.
+   * @default "Link URL"
+   */
+  linkPrompt?: string;
+  /** Accessible labels for the built-in toolbar actions. */
+  bold?: string;
+  italic?: string;
+  underline?: string;
+  strikethrough?: string;
+  bulletList?: string;
+  numberedList?: string;
+  quote?: string;
+  inlineCode?: string;
+  link?: string;
+  undo?: string;
+  redo?: string;
+}
+
+type EditorActionKey =
+  | "bold"
+  | "italic"
+  | "underline"
+  | "strikethrough"
+  | "bulletList"
+  | "numberedList"
+  | "quote"
+  | "inlineCode"
+  | "link"
+  | "undo"
+  | "redo";
+
 type EditorAction = {
+  id: EditorActionKey;
   label: string;
   icon: React.ComponentType<{ size?: number | string }>;
-  run: (editor: Editor) => void;
+  run: (editor: Editor, labels?: TiptapLabels) => void;
   active?: (editor: Editor) => boolean;
 };
 
 const actions: EditorAction[] = [
   {
+    id: "bold",
     label: "Bold",
     icon: TextBolderIcon,
     run: (editor) => editor.chain().focus().toggleBold().run(),
     active: (editor) => editor.isActive("bold"),
   },
   {
+    id: "italic",
     label: "Italic",
     icon: TextItalicIcon,
     run: (editor) => editor.chain().focus().toggleItalic().run(),
     active: (editor) => editor.isActive("italic"),
   },
   {
+    id: "underline",
     label: "Underline",
     icon: TextUnderlineIcon,
     run: (editor) => editor.chain().focus().toggleUnderline().run(),
     active: (editor) => editor.isActive("underline"),
   },
   {
+    id: "strikethrough",
     label: "Strikethrough",
     icon: TextStrikethroughIcon,
     run: (editor) => editor.chain().focus().toggleStrike().run(),
     active: (editor) => editor.isActive("strike"),
   },
   {
+    id: "bulletList",
     label: "Bullet list",
     icon: ListBulletsIcon,
     run: (editor) => editor.chain().focus().toggleBulletList().run(),
     active: (editor) => editor.isActive("bulletList"),
   },
   {
+    id: "numberedList",
     label: "Numbered list",
     icon: ListNumbersIcon,
     run: (editor) => editor.chain().focus().toggleOrderedList().run(),
     active: (editor) => editor.isActive("orderedList"),
   },
   {
+    id: "quote",
     label: "Quote",
     icon: QuotesIcon,
     run: (editor) => editor.chain().focus().toggleBlockquote().run(),
     active: (editor) => editor.isActive("blockquote"),
   },
   {
+    id: "inlineCode",
     label: "Inline code",
     icon: CodeIcon,
     run: (editor) => editor.chain().focus().toggleCode().run(),
     active: (editor) => editor.isActive("code"),
   },
   {
+    id: "link",
     label: "Link",
     icon: LinkIcon,
-    run: (editor) => {
-      const href = window.prompt("Link URL");
+    run: (editor, labels) => {
+      const href = window.prompt(labels?.linkPrompt ?? "Link URL");
       if (href) editor.chain().focus().setLink({ href }).run();
       else editor.chain().focus().unsetLink().run();
     },
     active: (editor) => editor.isActive("link"),
   },
   {
+    id: "undo",
     label: "Undo",
     icon: ArrowCounterClockwiseIcon,
     run: (editor) => editor.chain().focus().undo().run(),
   },
   {
+    id: "redo",
     label: "Redo",
     icon: ArrowClockwiseIcon,
     run: (editor) => editor.chain().focus().redo().run(),
@@ -141,6 +189,8 @@ export interface TiptapProps
   extensions?: Extensions;
   /** Slot classes for the root, toolbar and editable region. */
   classNames?: TiptapClassNames;
+  /** Localized labels for toolbar actions and the link prompt. */
+  labels?: TiptapLabels;
   /** Accessible label for the editable region.
    * @default "Rich text editor"
    */
@@ -156,6 +206,7 @@ export const Tiptap = React.forwardRef<HTMLDivElement, TiptapProps>(function Tip
     toolbar = true,
     extensions,
     classNames,
+    labels,
     ariaLabel = "Rich text editor",
     className,
     ...props
@@ -191,14 +242,16 @@ export const Tiptap = React.forwardRef<HTMLDivElement, TiptapProps>(function Tip
     editor?.setEditable(editable);
   }, [editor, editable]);
 
-  const renderAction = ({ label, icon: Icon, run, active }: EditorAction) => {
+  const renderAction = (action: EditorAction) => {
+    const { id, label: defaultLabel, icon: Icon, run, active } = action;
+    const label = labels?.[id] ?? defaultLabel;
     const isActive = Boolean(editor && active?.(editor));
     const shared = {
       type: "button" as const,
       "aria-label": label,
       disabled: !editor,
       onClick: () => {
-        if (editor) run(editor);
+        if (editor) run(editor, labels);
       },
       children: <Icon size={16} />,
     };
@@ -217,7 +270,7 @@ export const Tiptap = React.forwardRef<HTMLDivElement, TiptapProps>(function Tip
     >
       {toolbar && (
         <Toolbar
-          aria-label="Formatting"
+          aria-label={labels?.toolbar ?? "Formatting"}
           variant="surface"
           className={cn("w-full flex-wrap gap-1", classNames?.toolbar)}
         >

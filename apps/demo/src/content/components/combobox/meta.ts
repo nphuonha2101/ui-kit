@@ -16,6 +16,11 @@ export const meta: ComponentMeta = {
       "title": "Async-friendly empty state",
       "description": "Customize the message shown when the query has no matches.",
       "demoKey": "combobox-empty"
+    },
+    {
+      "title": "Accent-insensitive search",
+      "description": "Search ignores case, accents and Vietnamese đ by default; pass filter to customize matching.",
+      "demoKey": "combobox-vietnamese"
     }
   ]
 };

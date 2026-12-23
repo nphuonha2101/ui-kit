@@ -17,6 +17,37 @@ import { Label } from "../label";
 
 export type TimeFieldHourCycle = 12 | 24;
 
+export interface TimeFieldLabels {
+  /** Fallback accessible name for the field group.
+   * @default "Time"
+   */
+  group?: string;
+  /** Accessible label for the hour segment.
+   * @default "Hour"
+   */
+  hour?: string;
+  /** Accessible label for the minute segment.
+   * @default "Minute"
+   */
+  minute?: string;
+  /** Accessible label for the AM/PM segment.
+   * @default "AM/PM"
+   */
+  amPm?: string;
+  /** Spoken value for an empty segment.
+   * @default "Empty"
+   */
+  empty?: string;
+  /** Accessible label for the clear action.
+   * @default "Clear time"
+   */
+  clear?: string;
+  /** Screen-reader text marking a required field.
+   * @default "Required"
+   */
+  required?: string;
+}
+
 export interface TimeFieldProps {
   /** Controlled value in 24-hour "HH:mm" form. */
   value?: string | null;
@@ -57,6 +88,8 @@ export interface TimeFieldProps {
   clearable?: boolean;
   /** Locale used for segment order, labels and digits. */
   locale?: Intl.LocalesArgument;
+  /** Localized labels for segments and built-in actions. */
+  labels?: TimeFieldLabels;
   onBlur?: React.FocusEventHandler<HTMLDivElement>;
   className?: string;
   "aria-label"?: string;
@@ -189,6 +222,7 @@ export const TimeField = React.forwardRef<HTMLDivElement, TimeFieldProps>(
       error,
       clearable = false,
       locale,
+      labels,
       onBlur,
       className,
       "aria-label": ariaLabel,
@@ -599,7 +633,7 @@ export const TimeField = React.forwardRef<HTMLDivElement, TimeFieldProps>(
         ) : null}
         {requiredId ? (
           <span id={requiredId} className="sr-only">
-            Required
+            {labels?.required ?? "Required"}
           </span>
         ) : null}
 
@@ -607,7 +641,9 @@ export const TimeField = React.forwardRef<HTMLDivElement, TimeFieldProps>(
           ref={ref}
           id={fieldId}
           role="group"
-          aria-label={labelledBy ? undefined : (ariaLabel ?? "Time")}
+          aria-label={
+            labelledBy ? undefined : (ariaLabel ?? labels?.group ?? "Time")
+          }
           aria-labelledby={labelledBy}
           aria-describedby={describedBy}
           aria-required={required || undefined}
@@ -643,13 +679,13 @@ export const TimeField = React.forwardRef<HTMLDivElement, TimeFieldProps>(
                 autoComplete="off"
                 spellCheck={false}
                 role="spinbutton"
-                aria-label="Hour"
+                aria-label={labels?.hour ?? "Hour"}
                 aria-valuemin={display.hourCycle === 12 ? 1 : 0}
                 aria-valuemax={display.hourCycle === 12 ? 12 : 23}
                 aria-valuenow={hourDisplay ?? undefined}
                 aria-valuetext={
                   hourDisplay == null
-                    ? "Empty"
+                    ? (labels?.empty ?? "Empty")
                     : display.hourCycle === 12
                       ? `${display.numberFormatter.format(hourDisplay)} ${dayPeriodLabel}`
                       : display.numberFormatter.format(hourDisplay)
@@ -690,13 +726,13 @@ export const TimeField = React.forwardRef<HTMLDivElement, TimeFieldProps>(
                 autoComplete="off"
                 spellCheck={false}
                 role="spinbutton"
-                aria-label="Minute"
+                aria-label={labels?.minute ?? "Minute"}
                 aria-valuemin={0}
                 aria-valuemax={59}
                 aria-valuenow={minuteDisplay ?? undefined}
                 aria-valuetext={
                   minuteDisplay == null
-                    ? "Empty"
+                    ? (labels?.empty ?? "Empty")
                     : display.numberFormatter.format(minuteDisplay)
                 }
                 aria-disabled={disabled || undefined}
@@ -734,7 +770,7 @@ export const TimeField = React.forwardRef<HTMLDivElement, TimeFieldProps>(
                 autoComplete="off"
                 spellCheck={false}
                 role="spinbutton"
-                aria-label="AM/PM"
+                aria-label={labels?.amPm ?? "AM/PM"}
                 aria-valuemin={0}
                 aria-valuemax={1}
                 aria-valuenow={period === "am" ? 0 : 1}
@@ -759,7 +795,7 @@ export const TimeField = React.forwardRef<HTMLDivElement, TimeFieldProps>(
           {clearable && currentValue ? (
             <button
               type="button"
-              aria-label="Clear time"
+              aria-label={labels?.clear ?? "Clear time"}
               disabled={disabled || readOnly}
               onClick={clear}
               className="ml-auto flex size-6 shrink-0 items-center justify-center rounded-xs text-muted-foreground outline-none transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-40"

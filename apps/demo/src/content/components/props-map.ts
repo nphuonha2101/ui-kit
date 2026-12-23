@@ -423,6 +423,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Slot below the grid for actions or a selection summary."
     },
     {
+      "name": "labels",
+      "type": "CalendarLabels",
+      "description": "Localized labels for navigation and the grid name."
+    },
+    {
       "name": "onBlur",
       "type": "FocusEventHandler<HTMLDivElement>",
       "description": "Blur handler for react-hook-form."
@@ -649,6 +654,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "placeholder",
       "type": "ReactNode",
       "description": "Text shown when no color is selected."
+    },
+    {
+      "name": "labels",
+      "type": "ColorPickerLabels",
+      "description": "Localized labels for sliders, actions and accessible names."
     }
   ],
   "combobox": [
@@ -668,6 +678,16 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "type": "ReactNode",
       "default": "\"No results found.\"",
       "description": "Message shown when no option matches the query."
+    },
+    {
+      "name": "filter",
+      "type": "(option: ComboboxOption, query: string) => boolean",
+      "description": "Custom option filter. Receives the full option and current query. Defaults to case- and accent-insensitive token matching across the label, description and value, so typing \"da nang\" matches \"Đà Nẵng\"."
+    },
+    {
+      "name": "labels",
+      "type": "ComboboxLabels",
+      "description": "Localized labels for triggers, clear and chip remove controls."
     },
     {
       "name": "disabled",
@@ -1036,6 +1056,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "containerClassName",
       "type": "string",
       "description": "Extra classes for the scroll container around the table."
+    },
+    {
+      "name": "labels",
+      "type": "DataTableLabels",
+      "description": "Localized labels for count summaries, row checkboxes and pagination."
     }
   ],
   "date-picker": [
@@ -1153,6 +1178,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "placeholder",
       "type": "ReactNode",
       "description": "Text shown when no date is selected. Defaults to \"Pick a date\" in single mode and \"Pick a date range\" in range mode."
+    },
+    {
+      "name": "labels",
+      "type": "DatePickerLabels",
+      "description": "Localized labels for the popup actions, required marker and calendar."
     }
   ],
   "date-time-picker": [
@@ -1301,6 +1331,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "type": "ReactNode",
       "default": "\"Pick a date and time\"",
       "description": "Text shown when no value is selected."
+    },
+    {
+      "name": "labels",
+      "type": "DateTimePickerLabels",
+      "description": "Localized labels for popup actions, time fields, dial and calendar."
     }
   ],
   "desktop-nav": [
@@ -1372,6 +1407,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "type": "boolean",
       "default": "true",
       "description": "Shows the close icon button."
+    },
+    {
+      "name": "labels",
+      "type": "DialogLabels",
+      "description": "Localized labels for built-in controls."
     }
   ],
   "empty-state": [
@@ -1553,6 +1593,16 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "type": "boolean",
       "default": "true",
       "description": "Shows image thumbnails for image files."
+    },
+    {
+      "name": "locale",
+      "type": "Intl.LocalesArgument",
+      "description": "Locale used to format file sizes."
+    },
+    {
+      "name": "labels",
+      "type": "FileUploadLabels",
+      "description": "Localized labels for hints, rejections and accessible names."
     },
     {
       "name": "onBlur",
@@ -1834,9 +1884,13 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Vertical placement of the item list. Center keeps large items in easy thumb reach on full-screen menus."
     },
     {
+      "name": "labels",
+      "type": "MobileNavLabels",
+      "description": "Localized labels for default trigger, navigation and sheet controls."
+    },
+    {
       "name": "aria-label",
       "type": "string",
-      "default": "\"Menu\"",
       "description": "Accessible name when no visible title is provided."
     }
   ],
@@ -1901,6 +1955,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "error",
       "type": "ReactNode",
       "description": "Error message and invalid state."
+    },
+    {
+      "name": "labels",
+      "type": "NumberFieldLabels",
+      "description": "Localized labels for the step buttons."
     }
   ],
   "otp-field": [
@@ -1980,6 +2039,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "type": "\"default\" | \"lg\"",
       "default": "\"default\"",
       "description": "Slot size."
+    },
+    {
+      "name": "labels",
+      "type": "OTPFieldLabels",
+      "description": "Localized labels for slot announcements."
     }
   ],
   "page-header": [
@@ -2053,6 +2117,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "getHref",
       "type": "(page: number) => string",
       "description": "Render page controls as links instead of buttons."
+    },
+    {
+      "name": "labels",
+      "type": "PaginationLabels",
+      "description": "Localized labels for navigation controls and page announcements."
     }
   ],
   "popover": [
@@ -2373,6 +2442,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "type": "\"bottom\" | \"left\" | \"right\"",
       "default": "\"right\"",
       "description": "Panel edge."
+    },
+    {
+      "name": "labels",
+      "type": "SheetLabels",
+      "description": "Localized labels for built-in controls."
     }
   ],
   "sidebar": [
@@ -2437,6 +2511,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "type": "boolean",
       "default": "true",
       "description": "Renders the built-in collapse toggle in the footer."
+    },
+    {
+      "name": "labels",
+      "type": "SidebarLabels",
+      "description": "Localized labels for the collapse toggle."
     },
     {
       "name": "aria-label",
@@ -2590,6 +2669,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "visual",
       "type": "ReactNode",
       "description": "Slot below the value, such as a sparkline, mini bars or a Meter."
+    },
+    {
+      "name": "labels",
+      "type": "StatCardLabels",
+      "description": "Localized labels for trend direction announcements."
     }
   ],
   "switch": [
@@ -2768,6 +2852,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "locale",
       "type": "Intl.LocalesArgument",
       "description": "Locale used for segment order, labels and digits."
+    },
+    {
+      "name": "labels",
+      "type": "TimeFieldLabels",
+      "description": "Localized labels for segments and built-in actions."
     }
   ],
   "tiptap": [
@@ -2811,6 +2900,11 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "description": "Slot classes for the root, toolbar and editable region."
     },
     {
+      "name": "labels",
+      "type": "TiptapLabels",
+      "description": "Localized labels for toolbar actions and the link prompt."
+    },
+    {
       "name": "ariaLabel",
       "type": "string",
       "default": "\"Rich text editor\"",
@@ -2846,6 +2940,21 @@ export const propsMap: Record<string, ComponentProp[]> = {
       "name": "icons",
       "type": "ToasterIcons",
       "description": "Custom status and close icons from any icon pack."
+    },
+    {
+      "name": "containerAriaLabel",
+      "type": "string",
+      "description": "Accessible label for the toast region; a hotkey hint may be appended."
+    },
+    {
+      "name": "customAriaLabel",
+      "type": "string",
+      "description": "Overrides the full accessible label for the toast region."
+    },
+    {
+      "name": "closeButtonAriaLabel",
+      "type": "string",
+      "description": "Accessible label for each toast close button."
     }
   ],
   "toggle": [

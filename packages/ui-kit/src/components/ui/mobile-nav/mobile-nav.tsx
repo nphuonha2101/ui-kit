@@ -10,6 +10,25 @@ import type { DesktopNavItem } from "../desktop-nav";
 export type MobileNavItem = DesktopNavItem;
 export type MobileNavSize = "default" | "lg";
 
+export interface MobileNavLabels {
+  /** Accessible label for the default trigger button.
+   * @default "Open menu"
+   */
+  openMenu?: string;
+  /** Accessible label for the navigation landmark.
+   * @default "Mobile navigation"
+   */
+  navigation?: string;
+  /** Fallback sheet name when no visible title is provided.
+   * @default "Menu"
+   */
+  menu?: string;
+  /** Accessible label for the sheet close button.
+   * @default "Close"
+   */
+  close?: string;
+}
+
 export interface MobileNavProps {
   /**
    * Navigation items. Items with children render as collapsible groups and can nest further.
@@ -54,6 +73,8 @@ export interface MobileNavProps {
    */
   itemsAlign?: "start" | "center";
   className?: string;
+  /** Localized labels for default trigger, navigation and sheet controls. */
+  labels?: MobileNavLabels;
   /** Accessible name when no visible title is provided. */
   "aria-label"?: string;
 }
@@ -330,7 +351,8 @@ export function MobileNav({
   size = "default",
   itemsAlign = "start",
   className,
-  "aria-label": ariaLabel = "Menu",
+  labels,
+  "aria-label": ariaLabel,
 }: MobileNavProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen ?? false);
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
@@ -355,7 +377,11 @@ export function MobileNav({
       onOpenChange={setSheetOpen}
       trigger={
         trigger ?? (
-          <IconButton aria-label="Open menu" variant="ghost" size="icon">
+          <IconButton
+            aria-label={labels?.openMenu ?? "Open menu"}
+            variant="ghost"
+            size="icon"
+          >
             <MenuIcon size={18} />
           </IconButton>
         )
@@ -366,10 +392,13 @@ export function MobileNav({
       footer={footer}
       side={side}
       className={className}
-      aria-label={title ? undefined : ariaLabel}
+      labels={labels?.close ? { close: labels.close } : undefined}
+      aria-label={
+        title ? undefined : (ariaLabel ?? labels?.menu ?? "Menu")
+      }
     >
       <nav
-        aria-label="Mobile navigation"
+        aria-label={labels?.navigation ?? "Mobile navigation"}
         className={cn(
           "w-full",
           itemsAlign === "center" && "flex min-h-full flex-col justify-center",

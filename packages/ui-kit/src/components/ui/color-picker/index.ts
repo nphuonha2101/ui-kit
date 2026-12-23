@@ -1,2 +1,5 @@
 export { ColorPicker } from "./color-picker";
-export type { ColorPickerProps } from "./color-picker";
+export type {
+  ColorPickerLabels,
+  ColorPickerProps,
+} from "./color-picker";

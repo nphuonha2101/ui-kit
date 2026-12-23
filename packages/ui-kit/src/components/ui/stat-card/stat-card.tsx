@@ -26,6 +26,21 @@ export interface StatCardTrend {
   intent?: StatCardTrendIntent;
 }
 
+export interface StatCardLabels {
+  /** Screen-reader direction label for rising trends.
+   * @default "Up"
+   */
+  up?: string;
+  /** Screen-reader direction label for falling trends.
+   * @default "Down"
+   */
+  down?: string;
+  /** Screen-reader direction label for flat trends.
+   * @default "No change"
+   */
+  flat?: string;
+}
+
 export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Small metric name above the value. */
   label: React.ReactNode;
@@ -41,6 +56,8 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   trend?: StatCardTrend;
   /** Slot below the value, such as a sparkline, mini bars or a Meter. */
   visual?: React.ReactNode;
+  /** Localized labels for trend direction announcements. */
+  labels?: StatCardLabels;
 }
 
 const iconToneClasses: Record<StatCardTone, string> = {
@@ -80,6 +97,7 @@ export function StatCard({
   iconTone = "neutral",
   trend,
   visual,
+  labels,
   className,
   ...props
 }: StatCardProps) {
@@ -138,7 +156,9 @@ export function StatCard({
             ) : (
               <TrendDownIcon aria-hidden size={12} weight="bold" />
             )}
-            <span className="sr-only">{directionLabels[direction]} </span>
+            <span className="sr-only">
+              {labels?.[direction] ?? directionLabels[direction]}{" "}
+            </span>
             {trend.value}
           </span>
           {trend.label != null ? (

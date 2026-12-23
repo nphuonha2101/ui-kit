@@ -9,6 +9,11 @@ const slotSizes = {
   lg: "size-12 text-lg",
 } as const;
 
+export interface OTPFieldLabels {
+  /** Accessible label for each slot; index is zero-based. */
+  digit?: (index: number, length: number) => string;
+}
+
 export interface OTPFieldProps {
   /** Number of character slots. */
   length?: number;
@@ -43,6 +48,8 @@ export interface OTPFieldProps {
   id?: string;
   className?: string;
   ref?: React.Ref<HTMLDivElement>;
+  /** Localized labels for slot announcements. */
+  labels?: OTPFieldLabels;
   "aria-label"?: string;
   "aria-labelledby"?: string;
   "aria-describedby"?: string;
@@ -68,6 +75,7 @@ export function OTPField({
   id,
   className,
   ref,
+  labels,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": ariaDescribedBy,
@@ -125,7 +133,13 @@ export function OTPField({
         {Array.from({ length }, (_, index) => (
           <OTPFieldPrimitive.Input
             key={index}
-            aria-label={`Digit ${index + 1} of ${length}`}
+            aria-label={
+              (labels?.digit ??
+                ((index, length) => `Digit ${index + 1} of ${length}`))(
+                index,
+                length,
+              )
+            }
             aria-invalid={invalid || undefined}
             aria-required={required || undefined}
             aria-describedby={describedBy}

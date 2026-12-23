@@ -18,6 +18,55 @@ export interface FileRejection {
   message: string;
 }
 
+export interface FileUploadLabels {
+  /** Prefix of the default dropzone title.
+   * @default "Drop files here or"
+   */
+  dropFiles?: string;
+  /** Highlighted browse word in the default dropzone title.
+   * @default "browse"
+   */
+  browse?: string;
+  /** Hint used when only one file is allowed.
+   * @default "One file"
+   */
+  oneFile?: string;
+  /** Hint used for a maximum file count. */
+  upToFiles?: (count: number) => string;
+  /** Hint used when no type or count hint is available.
+   * @default "Any file type"
+   */
+  anyFileType?: string;
+  /** Hint prefix for the maximum file size. */
+  upToPerFile?: (size: string) => string;
+  /** Fallback hint when accept has more than three tokens.
+   * @default "Supported files"
+   */
+  supportedFiles?: string;
+  /** Custom formatter for the accept hint. */
+  acceptHint?: (accept: string) => string;
+  /** Rejection message for an unsupported file type. */
+  fileTypeRejected?: (file: File) => string;
+  /** Rejection message for an oversized file. */
+  fileTooLarge?: (file: File, maxSize: string) => string;
+  /** Rejection message when only one file is allowed.
+   * @default "Only one file can be selected."
+   */
+  onlyOneFile?: string;
+  /** Rejection message when the maximum file count is reached. */
+  tooManyFiles?: (maxFiles: number) => string;
+  /** Accessible label for the selected files list.
+   * @default "Selected files"
+   */
+  selectedFiles?: string;
+  /** Accessible label for each remove button. */
+  removeFile?: (name: string) => string;
+  /** Screen-reader text marking a required field.
+   * @default "Required"
+   */
+  required?: string;
+}
+
 export interface FileUploadProps {
   id?: string;
   /** Name of the underlying file input for native form submission. */
@@ -56,6 +105,10 @@ export interface FileUploadProps {
   icon?: IconComponent;
   /** Shows image thumbnails for image files. */
   showPreviews?: boolean;
+  /** Locale used to format file sizes. */
+  locale?: Intl.LocalesArgument;
+  /** Localized labels for hints, rejections and accessible names. */
+  labels?: FileUploadLabels;
   className?: string;
   dropzoneClassName?: string;
   /** Blur handler for react-hook-form. */
@@ -68,26 +121,34 @@ export interface FileUploadProps {
 
 const sizeUnits = ["B", "KB", "MB", "GB", "TB"] as const;
 
-function formatFileSize(bytes: number) {
+function formatFileSize(bytes: number, locale?: Intl.LocalesArgument) {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
   const unitIndex = Math.min(
     Math.floor(Math.log(bytes) / Math.log(1024)),
     sizeUnits.length - 1,
   );
   const value = bytes / 1024 ** unitIndex;
-  return `${new Intl.NumberFormat(undefined, {
-    maximumFractionDigits: unitIndex === 0 ? 0 : 1,
-  }).format(value)} ${sizeUnits[unitIndex]}`;
+  let formatted: string;
+  try {
+    formatted = new Intl.NumberFormat(locale, {
+      maximumFractionDigits: unitIndex === 0 ? 0 : 1,
+    }).format(value);
+  } catch {
+    formatted = new Intl.NumberFormat(undefined, {
+      maximumFractionDigits: unitIndex === 0 ? 0 : 1,
+    }).format(value);
+  }
+  return `${formatted} ${sizeUnits[unitIndex]}`;
 }
 
-function describeAccept(accept?: string) {
+function describeAccept(accept?: string, supportedLabel = "Supported files") {
   if (!accept) return null;
   const tokens = accept
     .split(",")
     .map((token) => token.trim())
     .filter(Boolean);
   if (!tokens.length) return null;
-  if (tokens.length > 3) return "Supported files";
+  if (tokens.length > 3) return supportedLabel;
   return tokens
     .map((token) => {
       if (token.startsWith(".")) return token.slice(1).toUpperCase();
@@ -175,6 +236,8 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
       hint,
       icon,
       showPreviews = true,
+      locale,
+      labels,
       className,
       dropzoneClassName,
       onBlur,
@@ -243,19 +306,32 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
       if (nextRejections.length) onReject?.(nextRejections);
     };
 
+    const formatTypeRejected =
+      labels?.fileTypeRejected ??
+      ((file: File) => `"${file.name}" is not an accepted file type.`);
+    const formatTooLarge =
+      labels?.fileTooLarge ??
+      ((file: File, maxSize: string) =>
+        `"${file.name}" is larger than ${maxSize}.`);
+    const onlyOneMessage =
+      labels?.onlyOneFile ?? "Only one file can be selected.";
+    const formatTooMany =
+      labels?.tooManyFiles ??
+      ((maxFiles: number) => `You can add up to ${maxFiles} files.`);
+
     const validate = (file: File): FileRejection | null => {
       if (!matchesAccept(file, accept)) {
         return {
           file,
           reason: "type",
-          message: `"${file.name}" is not an accepted file type.`,
+          message: formatTypeRejected(file),
         };
       }
       if (maxSize !== undefined && file.size > maxSize) {
         return {
           file,
           reason: "size",
-          message: `"${file.name}" is larger than ${formatFileSize(maxSize)}.`,
+          message: formatTooLarge(file, formatFileSize(maxSize, locale)),
         };
       }
       return null;
@@ -278,7 +354,7 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
           rejected.push({
             file,
             reason: "count",
-            message: "Only one file can be selected.",
+            message: onlyOneMessage,
           });
         }
       } else {
@@ -293,8 +369,8 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
               reason: "count",
               message:
                 maxFiles === 1
-                  ? "Only one file can be selected."
-                  : `You can add up to ${maxFiles} files.`,
+                  ? onlyOneMessage
+                  : formatTooMany(maxFiles),
             });
             continue;
           }
@@ -359,18 +435,28 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
     };
 
     const hintParts: string[] = [];
-    const acceptLabel = describeAccept(accept);
+    const acceptLabel = accept
+      ? (labels?.acceptHint?.(accept) ??
+        describeAccept(accept, labels?.supportedFiles ?? "Supported files"))
+      : null;
     if (acceptLabel) hintParts.push(acceptLabel);
     if (maxSize !== undefined) {
-      hintParts.push(`Up to ${formatFileSize(maxSize)} per file`);
+      const maxSizeLabel = (labels?.upToPerFile ?? ((size: string) => `Up to ${size} per file`))(
+        formatFileSize(maxSize, locale),
+      );
+      hintParts.push(maxSizeLabel);
     }
-    if (!multiple) hintParts.push("One file");
+    if (!multiple) hintParts.push(labels?.oneFile ?? "One file");
     else if (maxFiles !== undefined) {
       hintParts.push(
-        maxFiles === 1 ? "One file" : `Up to ${maxFiles} files`,
+        maxFiles === 1
+          ? (labels?.oneFile ?? "One file")
+          : (labels?.upToFiles ?? ((count: number) => `Up to ${count} files`))(
+              maxFiles,
+            ),
       );
     }
-    if (!hintParts.length) hintParts.push("Any file type");
+    if (!hintParts.length) hintParts.push(labels?.anyFileType ?? "Any file type");
     const hintText = hint ?? hintParts.join(" · ");
 
     const describedBy =
@@ -394,7 +480,7 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
 
         {requiredId ? (
           <span id={requiredId} className="sr-only">
-            Required
+            {labels?.required ?? "Required"}
           </span>
         ) : null}
         <input
@@ -447,8 +533,10 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
             <span className="text-sm font-medium text-foreground">
               {title ?? (
                 <>
-                  Drop files here or{" "}
-                  <span className="text-primary">browse</span>
+                  {labels?.dropFiles ?? "Drop files here or"}{" "}
+                  <span className="text-primary">
+                    {labels?.browse ?? "browse"}
+                  </span>
                 </>
               )}
             </span>
@@ -471,7 +559,10 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
         ) : null}
 
         {currentFiles.length ? (
-          <ul className="mt-1 flex flex-col gap-2" aria-label="Selected files">
+          <ul
+            className="mt-1 flex flex-col gap-2"
+            aria-label={labels?.selectedFiles ?? "Selected files"}
+          >
             {currentFiles.map((file, index) => (
               <li
                 key={`${fileKey(file)}:${index}`}
@@ -486,14 +577,16 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
                     {file.name}
                   </span>
                   <span className="text-xs tabular-nums text-muted-foreground">
-                    {formatFileSize(file.size)}
+                    {formatFileSize(file.size, locale)}
                   </span>
                 </span>
                 <IconButton
                   type="button"
                   variant="ghost"
                   size="icon-sm"
-                  aria-label={`Remove ${file.name}`}
+                  aria-label={
+                    labels?.removeFile?.(file.name) ?? `Remove ${file.name}`
+                  }
                   onClick={() => removeFile(index)}
                   disabled={disabled}
                   className="shrink-0 text-muted-foreground hover:text-foreground"

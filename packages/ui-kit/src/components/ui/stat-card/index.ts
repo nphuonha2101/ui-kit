@@ -1,5 +1,6 @@
 export {
   StatCard,
+  type StatCardLabels,
   type StatCardProps,
   type StatCardTone,
   type StatCardTrend,

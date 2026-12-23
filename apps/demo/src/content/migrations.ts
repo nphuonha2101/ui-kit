@@ -28,6 +28,49 @@ export interface ReleaseMigration {
  */
 export const releases: ReleaseMigration[] = [
   {
+    version: "0.18.0",
+    date: "2026-12-23",
+    breaking: true,
+    summary:
+      "Minor release: Combobox search now ignores case, accents and Vietnamese đ/Đ by default and accepts a custom filter prop. Components gain localized labels props across calendars, time fields, pickers, dialogs, tables and form controls, with FileUpload size locale and Toaster aria label pass-through. Form and FormField move out of the root barrel to keep react-hook-form optional — import them from @nphuonha/ui-kit/form.",
+    changes: [
+      {
+        id: "form-subpath-only-0-18-0",
+        kind: "replace",
+        surface: "index barrel (Form, FormField)",
+        before:
+          'import { Form, FormField } from "@nphuonha/ui-kit";',
+        after:
+          'import { Form, FormField } from "@nphuonha/ui-kit/form";',
+        find: 'Form, FormField from "@nphuonha/ui-kit"',
+        fix: 'Update root-barrel Form/FormField imports to "@nphuonha/ui-kit/form". The main barrel stays free of the optional react-hook-form peer so apps that never use Form no longer resolve it.',
+      },
+      {
+        id: "combobox-search-filter-0-18-0",
+        kind: "additive",
+        surface: "Combobox",
+        before:
+          'Combobox matched only case-insensitive substrings of label/value and offered no custom filter; typing without diacritics missed labels such as "Đà Nẵng".',
+        after:
+          '<Combobox options={options} filter={(option, query) => option.label.toLowerCase().includes(query.toLowerCase())} />',
+        find: "<Combobox",
+        fix: "Nothing required. The default filter folds case, accents and đ/Đ and matches whitespace-separated tokens across label, description and value; pass filter(option, query) to override.",
+      },
+      {
+        id: "localized-labels-0-18-0",
+        kind: "additive",
+        surface:
+          "Calendar, DatePicker, DateTimePicker, TimeField, TimeDial, ColorPicker, FileUpload, Tiptap, Combobox, DataTable, Pagination, NumberField, OTPField, Sidebar, MobileNav, Dialog, Sheet, StatCard, FormField, Toaster",
+        before:
+          "Built-in action, accessible and validation copy was hardcoded English even where date, time or number formatting accepted locale.",
+        after:
+          '<Calendar locale="vi-VN" labels={{ previousMonth: "Tháng trước", nextMonth: "Tháng sau" }} />',
+        find: "locale=",
+        fix: "Nothing required. New optional labels props override built-in copy while keeping English defaults; FileUpload adds locale for file-size formatting, Toaster forwards container/custom/close aria labels, and TimeDial formats digits with locale.",
+      },
+    ],
+  },
+  {
     version: "0.17.0",
     date: "2026-12-20",
     breaking: false,

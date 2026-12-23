@@ -51,7 +51,8 @@ export * from "./components/ui/empty-state";
 export * from "./components/ui/field";
 export * from "./components/ui/fieldset";
 export * from "./components/ui/file-upload";
-export * from "./components/ui/form";
+// Form and FormField are intentionally not re-exported from the root barrel:
+// they import the optional react-hook-form peer. Import from "@nphuonha/ui-kit/form".
 export * from "./components/ui/icon-button";
 export * from "./components/ui/input";
 export * from "./components/ui/kbd";
